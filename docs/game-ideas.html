@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小盒子 · 游戏扩建规划板（13 个候选小游戏 + 同类参考）</title>
+<style>
+  :root {
+    --cream: #FFF6E6;
+    --white: #FFFFFF;
+    --ink: #3B2E22;
+    --ink-soft: #7A6A5A;
+    --ink-mute: #9A8A78;
+    --sun: #FFB43A;
+    --sun-deep: #E39A45;
+    --coral: #FF7A59;
+    --coral-deep: #D9583A;
+    --sky: #5AA9F8;
+    --sky-deep: #3D85D6;
+    --mint: #3FBF9A;
+    --grape: #9375E8;
+    --rose: #FF85AE;
+    --font: ui-rounded, "SF Pro Rounded", "PingFang SC", "HarmonyOS Sans SC",
+            "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 70px; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--ink);
+    background-color: var(--cream);
+    background-image:
+      radial-gradient(circle at 4% 2%, rgba(255, 226, 160, .9) 0, rgba(255, 226, 160, 0) 26%),
+      radial-gradient(circle at 96% 4%, rgba(200, 228, 255, .9) 0, rgba(200, 228, 255, 0) 24%),
+      radial-gradient(circle at 92% 60%, rgba(255, 214, 232, .55) 0, rgba(255, 214, 232, 0) 26%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+  }
+  [hidden] { display: none !important; }
+  a { color: inherit; }
+  .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 32px); }
+
+  /* ---------------- Hero ---------------- */
+  .hero { padding: clamp(28px, 5vw, 56px) 0 clamp(14px, 2vw, 22px); }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px;
+    background: #fff; color: #8A4B00;
+    font-size: 13px; font-weight: 800; letter-spacing: .06em;
+    box-shadow: 0 4px 0 rgba(59, 46, 34, .1);
+  }
+  .hero h1 {
+    margin: 16px 0 10px;
+    font-size: clamp(29px, 5.4vw, 58px);
+    font-weight: 900;
+    letter-spacing: .02em;
+    line-height: 1.15;
+    text-shadow: 0 4px 0 rgba(255, 255, 255, .9), 0 8px 0 rgba(255, 180, 58, .18);
+  }
+  .lede { margin: 0; max-width: 760px; font-size: clamp(15px, 1.8vw, 18px); color: var(--ink-soft); font-weight: 600; }
+  .stats { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 18px; }
+  .stats span {
+    display: inline-flex; align-items: baseline; gap: 6px;
+    padding: 8px 14px; border-radius: 999px; background: rgba(255, 255, 255, .82);
+    font-size: 13.5px; font-weight: 700; color: var(--ink-soft);
+    box-shadow: 0 3px 0 rgba(59, 46, 34, .07);
+  }
+  .stats b { font-size: 20px; font-weight: 900; color: var(--ink); }
+
+  /* ---------------- TOC ---------------- */
+  .toc-bar {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(255, 246, 230, .9);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(59, 46, 34, .07);
+  }
+  .toc { display: flex; gap: 4px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; scrollbar-width: none; }
+  .toc::-webkit-scrollbar { display: none; }
+  .toc a {
+    flex: none; text-decoration: none; padding: 7px 14px; border-radius: 999px;
+    font-size: 14.5px; font-weight: 800; color: var(--ink-soft); white-space: nowrap;
+    transition: background .15s, color .15s;
+  }
+  .toc a:hover { background: #fff; color: var(--ink); }
+
+  /* ---------------- Sections ---------------- */
+  section { padding: clamp(26px, 4vw, 44px) 0 6px; }
+  h2 { margin: 0 0 6px; font-size: clamp(22px, 3.2vw, 34px); font-weight: 900; letter-spacing: .02em; }
+  .sec-sub { margin: 0 0 18px; color: var(--ink-soft); font-size: 15px; font-weight: 600; max-width: 820px; }
+  .sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+  .sec-head h2 { margin: 0; }
+  .count {
+    display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px;
+    background: #FFE9C9; color: #8A4B00; font-size: 14px; font-weight: 800; vertical-align: middle;
+  }
+
+  /* ---------------- 资产 ---------------- */
+  .asset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 12px; }
+  @media (max-width: 560px) {
+    .asset-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .asset { padding: 13px 14px; border-radius: 20px; }
+    .asset__ico { font-size: 23px; }
+    .asset b { font-size: 15px; }
+    .asset span:last-child { font-size: 12px; }
+    .stats span { padding: 6px 11px; font-size: 12.5px; }
+    .stats b { font-size: 17px; }
+  }
+  .asset {
+    display: flex; flex-direction: column; gap: 2px;
+    background: #fff; border-radius: 22px; padding: 16px 18px;
+    box-shadow: 0 5px 0 rgba(59, 46, 34, .08), 0 12px 22px rgba(59, 46, 34, .05);
+  }
+  .asset__ico { font-size: 26px; line-height: 1.2; }
+  .asset b { font-size: 16px; font-weight: 900; }
+  .asset span:last-child { font-size: 13px; color: var(--ink-soft); font-weight: 600; }
+
+  /* ---------------- 筛选 ---------------- */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .f-btn {
+    font-family: inherit; cursor: pointer; border: 0;
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 42px; padding: 0 16px; border-radius: 999px;
+    background: #fff; color: var(--ink-soft);
+    font-size: 14px; font-weight: 800; white-space: nowrap;
+    box-shadow: 0 4px 0 rgba(59, 46, 34, .1);
+    transition: transform .08s, box-shadow .08s, background .15s, color .15s;
+  }
+  .f-btn i { font-style: normal; font-size: 12px; padding: 1px 7px; border-radius: 999px; background: rgba(59, 46, 34, .08); color: var(--ink-soft); }
+  .f-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(59, 46, 34, .1); }
+  .f-btn.is-active { background: var(--ink); color: #fff; box-shadow: 0 4px 0 rgba(59, 46, 34, .35); }
+  .f-btn.is-active i { background: rgba(255, 255, 255, .2); color: #fff; }
+
+  /* ---------------- 游戏卡片 ---------------- */
+  .game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: clamp(14px, 2vw, 22px); }
+  .g-card {
+    display: flex; flex-direction: column;
+    background: #fff; border-radius: 28px; overflow: hidden;
+    box-shadow: 0 6px 0 rgba(59, 46, 34, .08), 0 16px 30px rgba(59, 46, 34, .07);
+  }
+  .g-stage {
+    position: relative; height: 192px; flex: none;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .g-stage::before {
+    content: ""; position: absolute; width: 196px; height: 196px; border-radius: 50%;
+    background: rgba(255, 255, 255, .4);
+  }
+  .g-stage::after {
+    content: ""; position: absolute; width: 64px; height: 64px; border-radius: 50%;
+    background: rgba(255, 255, 255, .32);
+    left: 12%; bottom: -22px;
+    box-shadow: 195px -128px 0 10px rgba(255, 255, 255, .22);
+  }
+  .g-stage--sun   { background: linear-gradient(160deg, #FFE9C9, #FFD49A); }
+  .g-stage--sky   { background: linear-gradient(160deg, #D9EBFF, #B5D6FF); }
+  .g-stage--lilac { background: linear-gradient(160deg, #E8E1FF, #C9BDFA); }
+  .g-stage--mint  { background: linear-gradient(160deg, #D8F4E5, #A9E5C8); }
+  .g-stage--teal  { background: linear-gradient(160deg, #D2F1F0, #9FDCD8); }
+  .g-stage--rose  { background: linear-gradient(160deg, #FFE0EC, #FFC3DA); }
+
+  /* 迷你屏幕骨架 */
+  .screen-mock {
+    position: relative; z-index: 1;
+    width: 236px; height: 150px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px;
+    background: #FFFDF7;
+    border-radius: 22px;
+    box-shadow: 0 7px 0 rgba(59, 46, 34, .13), 0 14px 22px rgba(59, 46, 34, .14);
+    overflow: hidden;
+  }
+
+  /* 1 翻翻乐 */
+  .mm-grid { display: grid; grid-template-columns: repeat(4, 40px); gap: 6px; }
+  .mm-card {
+    width: 40px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 900; line-height: 1;
+    background: linear-gradient(165deg, #FFD98A, #FFB43A); color: #fff;
+    box-shadow: 0 4px 0 #E39A45;
+  }
+  .mm-card.is-up { background: linear-gradient(165deg, #FFFFFF, #FFF1D9); box-shadow: 0 4px 0 #EBD9BE, 0 0 0 2.5px #FFB43A; }
+
+  /* 2 找影子 */
+  .sh-target {
+    width: 50px; height: 50px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: #fff; font-size: 32px; line-height: 1;
+    box-shadow: 0 4px 0 #E8D7BE;
+  }
+  .sh-opts { display: flex; gap: 10px; }
+  .sh-opt {
+    width: 48px; height: 48px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    background: #FFF3DC; box-shadow: 0 4px 0 #EBD9BE;
+  }
+  .sil { font-size: 27px; line-height: 1; filter: brightness(0); opacity: .5; }
+  .sh-opt.is-right { background: #FFE2A8; box-shadow: 0 0 0 3px var(--sun), 0 4px 0 #E39A45; }
+  .sh-opt.is-right .sil { filter: none; opacity: 1; }
+
+  /* 3 听音模仿 */
+  .si-steps { display: flex; gap: 8px; }
+  .si-steps span {
+    width: 26px; height: 26px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: #fff; color: var(--ink-mute); font-size: 13px; font-weight: 900;
+    box-shadow: 0 3px 0 #DDD0F5;
+  }
+  .si-steps span.on { background: var(--sun); color: #4A2E0E; box-shadow: 0 3px 0 #D8922F; }
+  .si-keys { display: flex; gap: 4px; align-items: flex-start; }
+  .si-keys i {
+    width: 21px; height: 60px; border-radius: 5px 5px 10px 10px;
+    background: #fff; box-shadow: 0 4px 0 #E3D2B8;
+  }
+  .si-keys i.on {
+    background: linear-gradient(180deg, #FFD25A, #FF9F43);
+    box-shadow: 0 2px 0 #D9822B;
+    transform: translateY(2px);
+  }
+
+  /* 4 数一数 */
+  .co-fruits { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px; width: 176px; }
+  .co-fruits span { font-size: 30px; line-height: 1; }
+  .co-fruits span:nth-child(2) { transform: rotate(-8deg); }
+  .co-fruits span:nth-child(3) { transform: rotate(6deg) translateY(2px); }
+  .co-opts { display: flex; gap: 10px; }
+  .co-opts span {
+    width: 42px; height: 42px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    background: #fff; color: var(--ink-soft); font-size: 22px; font-weight: 900;
+    box-shadow: 0 4px 0 #CFE0F5;
+  }
+  .co-opts span.on { background: var(--sky); color: #fff; box-shadow: 0 4px 0 var(--sky-deep); }
+
+  /* 5 听音辨乐器 */
+  .ti-wave { display: flex; align-items: center; gap: 4px; height: 44px; }
+  .ti-wave i { width: 6px; height: var(--h, 16px); border-radius: 4px; background: #B9A7F2; }
+  .ti-wave i:nth-child(odd) { background: #9375E8; }
+  .ti-wave b { margin-left: 6px; font-size: 22px; font-weight: 400; line-height: 1; }
+  .ti-opts { display: flex; gap: 6px; }
+  .ti-opts span {
+    padding: 5px 9px; border-radius: 999px; background: #fff; color: var(--ink-soft);
+    font-size: 11.5px; font-weight: 800; white-space: nowrap; line-height: 1.4;
+    box-shadow: 0 3px 0 #DCD2F5;
+  }
+  .ti-opts span.on { background: var(--grape); color: #fff; box-shadow: 0 3px 0 #7155C9; }
+
+  /* 6 比一比 */
+  .cp-side {
+    width: 92px; height: 104px; border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255, 255, 255, .62);
+    box-shadow: inset 0 0 0 2px rgba(59, 46, 34, .06);
+  }
+  .cp-side.is-more { background: #fff; box-shadow: 0 0 0 3px var(--sky), 0 5px 0 3px #9CC8FF; }
+  .mock-compare { flex-direction: row; gap: 14px; }
+  .cp-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; width: 78px; }
+  .cp-group span { font-size: 22px; line-height: 1; }
+
+  /* 7 形状配对 */
+  .sq-board { display: grid; grid-template-columns: repeat(2, 54px); gap: 6px; }
+  .sq-slot {
+    width: 54px; height: 36px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    background: #fff; color: rgba(59, 46, 34, .22); font-size: 22px; line-height: 1;
+    box-shadow: inset 0 2px 4px rgba(59, 46, 34, .08);
+  }
+  .sq-slot.is-filled { color: #FFB43A; background: #FFF6CF; }
+  .sq-tray { display: flex; gap: 12px; }
+  .sq-p { font-size: 23px; line-height: 1; filter: drop-shadow(0 3px 0 rgba(59, 46, 34, .16)); }
+
+  /* 8 规律排排坐 */
+  .pt-seq { display: flex; align-items: center; gap: 6px; }
+  .pt-seq span { font-size: 28px; line-height: 1; }
+  .pt-q {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    border: 2.5px dashed #B99BE8; color: #9375E8;
+    font-size: 18px !important; font-weight: 900;
+  }
+  .pt-opts { display: flex; gap: 10px; }
+  .pt-opts span {
+    width: 42px; height: 42px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    background: #fff; font-size: 24px; line-height: 1;
+    box-shadow: 0 4px 0 #D8C8F5;
+  }
+  .pt-opts span.on { box-shadow: 0 0 0 3px var(--grape), 0 4px 0 #7155C9; }
+
+  /* 9 情绪脸谱 */
+  .em-face {
+    width: 54px; height: 54px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: #fff; font-size: 36px; line-height: 1;
+    box-shadow: 0 0 0 3px var(--mint), 0 5px 0 3px #A9E5C8;
+  }
+  .em-opts { display: flex; gap: 8px; }
+  .em-opts span {
+    width: 40px; height: 40px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    background: #fff; font-size: 23px; line-height: 1;
+    box-shadow: 0 3px 0 #CFE9DC; filter: grayscale(.6); opacity: .82;
+  }
+  .em-opts span.on { box-shadow: 0 0 0 3px var(--mint), 0 3px 0 #7FCFAE; filter: none; opacity: 1; }
+
+  /* 10 节奏拍拍 */
+  .rh-beats { display: flex; align-items: center; gap: 12px; height: 16px; }
+  .rh-beats i { width: 10px; height: 10px; border-radius: 50%; background: rgba(59, 46, 34, .16); }
+  .rh-beats i.big { width: 14px; height: 14px; }
+  .rh-beats i.on { background: var(--coral); }
+  .rh-pad {
+    width: 56px; height: 56px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(160deg, #FFB07A, #FF7A59);
+    font-size: 26px; line-height: 1;
+    box-shadow: 0 5px 0 var(--coral-deep), 0 0 0 4px rgba(255, 255, 255, .7);
+  }
+
+  /* 11 拼图（同一 Emoji 被切成 4 块） */
+  .mock-puzzle { flex-direction: row; gap: 12px; }
+  .pz-board { display: grid; grid-template-columns: repeat(2, 38px); gap: 4px; }
+  .pz-cell { position: relative; width: 38px; height: 38px; border-radius: 8px; background: #FFF3F8; overflow: hidden; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .85); }
+  .pz-cell i, .pz-piece i {
+    position: absolute; left: calc(var(--c) * -38px); top: calc(var(--r) * -38px);
+    width: 76px; height: 76px; display: flex; align-items: center; justify-content: center;
+    font-size: 54px; line-height: 1; font-style: normal;
+  }
+  .pz-hole {
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255, 255, 255, .55);
+    border-radius: 8px; color: #D97BA4; font-weight: 900; font-size: 18px;
+    box-shadow: inset 0 0 0 2.5px #F0A9C6;
+  }
+  .pz-piece {
+    position: relative; display: block; width: 38px; height: 38px;
+    border-radius: 8px; background: #FFF3F8; overflow: hidden;
+    box-shadow: 0 4px 0 #F0A9C6, 0 0 0 2.5px #fff;
+  }
+
+  /* 12 涂色画板 */
+  .cl-pic { line-height: 0; }
+  .cl-palette { display: flex; gap: 7px; }
+  .cl-palette i {
+    width: 18px; height: 18px; border-radius: 50%; background: var(--c);
+    box-shadow: 0 2px 0 rgba(59, 46, 34, .18);
+  }
+  .cl-palette i.on { box-shadow: 0 0 0 2.5px #fff, 0 0 0 4.5px var(--c); }
+
+  /* 13 换装小屋 */
+  .dr-doll { position: relative; width: 76px; height: 74px; display: flex; align-items: flex-end; justify-content: center; font-size: 48px; line-height: 1; }
+  .dr-head { display: block; line-height: 1; }
+  .dr-hat { position: absolute; top: -8px; left: 50%; transform: translateX(-50%) rotate(-10deg); font-size: 30px; line-height: 1; }
+  .dr-opts { display: flex; gap: 8px; }
+  .dr-opts span {
+    width: 40px; height: 40px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    background: #fff; font-size: 22px; line-height: 1;
+    box-shadow: 0 3px 0 #F5C3D6;
+  }
+  .dr-opts span.on { box-shadow: 0 0 0 3px #FF85AE, 0 3px 0 #DB5C88; transform: translateY(-2px); }
+
+  /* ---------------- 卡片正文 ---------------- */
+  .g-body { display: flex; flex-direction: column; gap: 9px; padding: 16px 20px 18px; flex: 1; }
+  .g-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .prio {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 900; letter-spacing: .02em;
+  }
+  .prio--p0 { background: #FFE9C9; color: #8A4B00; }
+  .prio--p1 { background: #DCEEFF; color: #1E5AA6; }
+  .prio--p2 { background: #FFE0EC; color: #A63762; }
+  .dom {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: 999px; background: #F6F0E6;
+    font-size: 12.5px; font-weight: 800; color: #6B5A48; white-space: nowrap;
+  }
+  .dom::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--dot, #ccc); }
+  .dom--sun { --dot: #FFB43A; }
+  .dom--sky { --dot: #5AA9F8; }
+  .dom--lilac { --dot: #9375E8; }
+  .dom--mint { --dot: #3FBF9A; }
+  .dom--teal { --dot: #2FB3A6; }
+  .dom--rose { --dot: #FF85AE; }
+  .g-name { margin: 0; font-size: 25px; font-weight: 900; line-height: 1.25; letter-spacing: .01em; }
+  .g-name small { margin-left: 4px; font-size: 13px; font-weight: 700; color: var(--ink-mute); letter-spacing: .02em; }
+  .g-play { margin: 0; font-size: 14.5px; line-height: 1.68; color: #5C4D3E; }
+  .g-meta { display: grid; grid-template-columns: 44px 1fr; gap: 5px 8px; font-size: 13px; line-height: 1.55; margin-top: 2px; }
+  .g-meta dt { margin: 0; font-weight: 900; color: var(--ink-soft); white-space: nowrap; }
+  .g-meta dd { margin: 0; color: #5C4D3E; }
+  .g-meta dd b { font-weight: 800; color: var(--ink); }
+  .g-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-top: auto; padding-top: 10px;
+    border-top: 1.5px dashed rgba(59, 46, 34, .12);
+    font-size: 13px; font-weight: 800; color: var(--ink-soft);
+  }
+  .cost b { color: var(--sun-deep); letter-spacing: 1px; font-size: 14px; }
+  .g-ref { font-size: 12px; line-height: 1.55; color: var(--ink-mute); font-weight: 600; }
+  .g-ref b { color: var(--ink-soft); font-weight: 800; }
+
+  /* ---------------- 推荐节奏 ---------------- */
+  .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 16px; }
+  .plan-card {
+    position: relative; border-radius: 28px; padding: 22px 22px 20px;
+    box-shadow: 0 7px 0 var(--p-edge, rgba(59, 46, 34, .12)), 0 16px 28px rgba(59, 46, 34, .08);
+    overflow: hidden;
+  }
+  .plan-card--1 { background: linear-gradient(165deg, #FFE7B8, #FFC97A); --p-edge: #E39A45; }
+  .plan-card--2 { background: linear-gradient(165deg, #D9EBFF, #B5D6FF); --p-edge: #86B5EF; }
+  .plan-card--3 { background: linear-gradient(165deg, #FFE0EC, #FFC3DA); --p-edge: #EFA2C0; }
+  .plan-card__tag { font-size: 12.5px; font-weight: 900; letter-spacing: .08em; color: rgba(59, 46, 34, .55); }
+  .plan-card h3 { margin: 2px 0 8px; font-size: 24px; font-weight: 900; }
+  .plan-card p { margin: 0 0 12px; font-size: 14px; line-height: 1.65; color: rgba(59, 46, 34, .78); font-weight: 600; }
+  .plan-games { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .plan-games span {
+    padding: 5px 12px; border-radius: 999px; background: rgba(255, 255, 255, .8);
+    font-size: 13.5px; font-weight: 800; box-shadow: 0 3px 0 rgba(59, 46, 34, .1);
+  }
+  .plan-card__note { font-size: 12.5px; font-weight: 800; color: rgba(59, 46, 34, .6); }
+
+  /* ---------------- 同类参考 ---------------- */
+  .ref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+  .ref-card {
+    display: flex; flex-direction: column; background: #fff; border-radius: 24px; overflow: hidden;
+    box-shadow: 0 5px 0 rgba(59, 46, 34, .08), 0 14px 24px rgba(59, 46, 34, .06);
+  }
+  .ref-img { height: 168px; background: #F2ECE1; overflow: hidden; }
+  .ref-img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .ref-body { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px; flex: 1; }
+  .ref-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .ref-name { font-size: 16px; font-weight: 900; line-height: 1.35; }
+  .ref-badge { flex: none; padding: 3px 9px; border-radius: 999px; background: #F6F0E6; color: #6B5A48; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+  .ref-badge--warn { background: #FFE4DB; color: #A63C22; }
+  .ref-take { margin: 0; font-size: 13.5px; line-height: 1.62; color: #5C4D3E; }
+  .ref-take b { color: var(--ink); }
+  .ref-src { margin-top: auto; padding-top: 4px; font-size: 11.5px; color: var(--ink-mute); font-weight: 600; word-break: break-all; }
+  .ref-note {
+    margin: 14px 0 0; padding: 12px 16px; border-radius: 16px; background: rgba(255, 255, 255, .7);
+    font-size: 12.5px; line-height: 1.65; color: var(--ink-soft); font-weight: 600;
+    box-shadow: 0 3px 0 rgba(59, 46, 34, .06);
+  }
+  .ref-note code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; background: #F6F0E6; padding: 1px 5px; border-radius: 5px; }
+
+  /* ---------------- 不做清单 ---------------- */
+  .no-card {
+    background: #fff; border-radius: 26px; padding: 8px 6px;
+    box-shadow: 0 5px 0 rgba(59, 46, 34, .08), 0 14px 24px rgba(59, 46, 34, .05);
+  }
+  .no-row { display: grid; grid-template-columns: minmax(140px, 220px) 1fr; gap: 6px 18px; padding: 12px 18px; font-size: 14px; }
+  .no-row + .no-row { border-top: 1.5px dashed rgba(59, 46, 34, .1); }
+  .no-row b { font-weight: 900; color: var(--ink); }
+  .no-row span { color: var(--ink-soft); font-weight: 600; line-height: 1.6; }
+  @media (max-width: 560px) { .no-row { grid-template-columns: 1fr; } }
+
+  footer { padding: 30px 0 46px; }
+  .foot {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px;
+    padding-top: 16px; border-top: 1.5px dashed rgba(59, 46, 34, .12);
+    font-size: 13px; font-weight: 600; color: var(--ink-soft);
+  }
+  .foot b { color: var(--ink); font-weight: 800; }
+
+  @media (max-width: 420px) {
+    .screen-mock { width: 226px; }
+    .g-stage { height: 186px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">🧸 小盒子 · 游戏盒子扩建规划板</span>
+    <h1>还可以往盒子里放什么？</h1>
+    <p class="lede">13 个小游戏候选，按「复用现有能力 → 需要新素材」分成三档。每张卡都画了玩法示意图（纯 CSS 画的，不是截图）；下方还附了 6 家同类产品的真实截图与可借鉴点。</p>
+    <div class="stats">
+      <span><b>2</b> 个现有游戏 + 找一找</span>
+      <span><b>13</b> 个候选</span>
+      <span><b>5</b> 个下一轮就能做</span>
+      <span><b>6</b> 家同类参考</span>
+      <span><b>13</b> 张参考图</span>
+    </div>
+  </div>
+</header>
+
+<div class="toc-bar">
+  <nav class="wrap toc" aria-label="页面导航">
+    <a href="#assets">手里的牌</a>
+    <a href="#games">候选游戏池</a>
+    <a href="#plan">推荐节奏</a>
+    <a href="#refs">同类参考</a>
+    <a href="#no">不做清单</a>
+  </nav>
+</div>
+
+<main class="wrap">
+
+  <!-- ===================== 资产 ===================== -->
+  <section id="assets">
+    <h2>先看手里的牌：能复用的 5 样资产</h2>
+    <p class="sec-sub">优先级不是拍脑袋：P0 的游戏全部由这 5 样东西直接拼出来，不用新图、不用新音频。</p>
+    <div class="asset-grid">
+      <div class="asset"><span class="asset__ico">🍎</span><b>28 个词 + 卡片皮肤</b><span>水果 10 / 蔬菜 8 / 食物 10，8 色板</span></div>
+      <div class="asset"><span class="asset__ico">🔊</span><b>中英文朗读</b><span>点哪读哪，先中文后英文</span></div>
+      <div class="asset"><span class="asset__ico">🎹</span><b>三套合成音色 + 13 键</b><span>八音盒 / 小钢琴 / 木琴，无音频文件</span></div>
+      <div class="asset"><span class="asset__ico">✨</span><b>奖励与反馈动效</b><span>彩带、奖杯、弹跳、三连音</span></div>
+      <div class="asset"><span class="asset__ico">🧭</span><b>页面骨架</b><span>路由、返回、静音、本地记忆</span></div>
+    </div>
+  </section>
+
+  <!-- ===================== 候选游戏池 ===================== -->
+  <section id="games">
+    <div class="sec-head">
+      <h2>候选游戏池 <span class="count">显示 <span id="shown-count">13</span> / 13</span></h2>
+      <div class="filters" role="group" aria-label="按优先级筛选">
+        <button type="button" class="f-btn is-active" data-filter="all">全部</button>
+        <button type="button" class="f-btn" data-filter="p0">P0 · 下一轮 <i>5</i></button>
+        <button type="button" class="f-btn" data-filter="p1">P1 · 再下一轮 <i>5</i></button>
+        <button type="button" class="f-btn" data-filter="p2">P2 · 跟插画一起上 <i>3</i></button>
+      </div>
+    </div>
+
+    <div class="game-grid" id="game-grid">
+
+      <!-- 1 翻翻乐 -->
+      <article class="g-card" data-priority="p0">
+        <div class="g-stage g-stage--sun">
+          <div class="screen-mock mock-memory">
+            <div class="mm-grid">
+              <span class="mm-card is-up">🍎</span>
+              <span class="mm-card is-up">🍎</span>
+              <span class="mm-card">?</span>
+              <span class="mm-card">?</span>
+              <span class="mm-card">?</span>
+              <span class="mm-card">?</span>
+              <span class="mm-card is-up">🍌</span>
+              <span class="mm-card">?</span>
+            </div>
+          </div>
+        </div>
+        <div class="g-body">
+          <div class="g-top"><span class="prio prio--p0">P0 · 下一轮</span><span class="dom dom--sun">认知</span></div>
+          <h3 class="g-name">翻翻乐 <small>Memory Match</small></h3>
+          <p class="g-play">背面是问号的卡片 4×2 或 4×3，翻两张找一样的水果；配对成功卡片留在场上并朗读「苹果 apple」，不一样就安静翻回。</p>
+          <dl class="g-meta">
+            <dt>练什么</dt><dd>工作记忆 · 专注力 · 词汇复现</dd>
+            <dt>复用</dt><dd>词库卡片 · 朗读 · 彩带 · 音效</dd>
+            <dt>新做</dt><dd>翻牌动画与配对判定</dd>
+          </dl>
+          <div class="g-foot"><span>3–5 岁</span><span class="cost">成本 <b>★☆☆</b></span></div>
+          <div class="g-ref"><b>参考 ·</b> Happy Little Learners「Memory」、Happy Little Memory「Matching Pairs」、实体记忆翻牌桌游</div>
+        </div>
+      </article>
+
+      <!-- 2 找影子 -->
+      <article class="g-card" data-priority="p0">
+        <div class="g-stage g-stage--sun">
+          <div class="screen-mock mock-shadow">
+            <div class="sh-target">🍌</div>
+            <div class="sh-opts">
+              <span class="sh-opt"><span class="sil">🍎</span></span>
+              <span class="sh-opt is-right"><span class="sil">🍌</span></span>
+              <span class="sh-opt"><span class="sil">🍇</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="g-body">
+          <div class="g-top"><span class="prio prio--p0">P0 · 下一轮</span><span class="dom dom--sun">认知</span></div>
+          <h3 class="g-name">找影子 <small>Shadow Match</small></h3>
+          <p class="g-play">上方一个彩色水果，下方 3 个黑色剪影。点对的影子，它就从剪影「上色」变回彩色，并朗读名字。</p>
+          <dl class="g-meta">
+            <dt>练什么</dt><dd>形状辨识 · 视觉辨别 · 观察力</dd>
+            <dt>复用</dt><dd>词库 · 朗读 · 彩带</dd>
+            <dt>新做</dt><dd>CSS 剪影滤镜 + 3 选 1</dd>
+          </dl>
+          <div class="g-foot"><span>3–4 岁</span><span class="cost">成本 <b>★☆☆</b></span></div>
+          <div class="g-ref"><b>参考 ·</b> Happy Little Learners「Animal Shadows」、Baby Games for Kids「Drag &amp; Drop shadows」</div>
+        </div>
+      </article>
+
+      <!-- 3 听音模仿 -->
+      <article class="g-card" data-priority="p0">
+        <div class="g-stage g-stage--lilac">
+          <div class="screen-mock mock-simon">
+            <div class="si-steps"><span>1</span><span class="on">2</span><span>3</span></div>
+            <div class="si-keys">
+              <i class="on"></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+        </div>
+        <div class="g-body">
+          <div class="g-top"><span class="prio prio--p0">P0 · 下一轮</span><span class="dom dom--lilac">音乐</span></div>
+          <h3 class="g-name">听音模仿 <small>Music Box Simon</small></h3>
+          <p class="g-play">八音盒先弹 2 个音并点亮琴键，孩子照着按一遍；对了就加一个音，最长到 5–6 个。按错只是轻轻重播，不结束。</p>
+          <dl class="g-meta">
+            <dt>练什么</dt><dd>听觉工作记忆 · 音高与顺序辨识</dd>
+            <dt>复用</dt><dd>八音盒琴键 · 三种音色 · 高亮</dd>
+            <dt>新做</dt><dd>序列生成 / 回放 / 比对</dd>
+          </dl>
+          <div class="g-foot"><span>3–6 岁</span><span class="cost">成本 <b>★☆☆</b></span></div>
+          <div class="g-ref"><b>参考 ·</b> Happy Little Memory「Watch &amp; Repeat — a gentle Simon」</div>
+        </div>
+      </article>
+
+      <!-- 4 数一数 -->
+      <article class="g-card" data-priority="p0">
+        <div class="g-stage g-stage--sky">
+          <div class="screen-mock mock-count">
+            <div class="co-fruits"><span>🍎</span><span>🍎</span><span>🍎</span><span>🍎</span></div>
+            <div class="co-opts"><span>3</span><span class="on">4</span><span>5</span></div>
+          </div>
+        </div>
+        <div class="g-body">
+          <div class="g-top"><span class="prio prio--p0">P0 · 下一轮</span><span class="dom dom--sky">数学</span></div>
+          <h3 class="g-name">数一数 <small>Counting</small></h3>
+          <p class="g-play">画面出现 1–10 个水果，可以点着数（点一下读一个数），再从 3 个数字选项里选总数。答对后水果逐个跳一遍，并读「5 个苹果」。</p>
+          <dl class="g-meta">
+            <dt>练什么</dt><dd>点数 · 数与量对应 · 1–10</dd>
+            <dt>复用</dt><dd>词库 emoji · 朗读 · 彩带</dd>
+            <dt>新做</dt><dd>数字选项卡 · 随机数量布局</dd>
+          </dl>
+          <div class="g-foot"><span>3–5 岁</span><span class="cost">成本 <b>★★☆</b></span></div>
+          <div class="g-ref"><b>参考 ·</b> Lingokids 计数游戏、Khan Academy Kids 数数</div>
+        </div>
+      </article>
+
+      <!-- 5 听音辨乐器 -->
+      <article class="g-card" data-priority="p0">
+        <div class="g-stage g-stage--lilac">
+          <div class="screen-mock mock-timbre">
+            <div class="ti-wave">
+              <i style="--h:14px"></i><i style="--h:30px"></i><i style="--h:22px"></i><i style="--h:38px"></i><i style="--h:18px"></i><i style="--h:28px"></i><i style="--h:12px"></i><b>🔊</b>
+            </div>
+            <div class="ti-opts"><span class="on">🎵 八音盒</span><span>🎹 小钢琴</span><span>🎋 木琴</span></div>
+          </div>
+        </div>
+        <div class="g-body">
+          <div class="g-top"><span class="prio prio--p0">P0 · 下一轮</span><span class="dom dom--lilac">音乐 / 听觉</span></div>
+          <h3 class="g-name">听音辨乐器 <small>Timbre Quiz</small></h3>
+          <p class="g-play">随机用八音盒、小钢琴或木琴弹一句 3–5 个音的小旋律，孩子点「是哪个乐器」。答对再用那种音色弹一句点赞小乐句。</p>
+          <dl class="g-meta">
+            <dt>练什么</dt><dd>音色辨别 · 听觉注意</dd>
+            <dt>复用</dt><dd>三套合成音色现成 · 儿歌旋律数据</dd>
+            <dt>新做</dt><dd>3 张乐器卡 · 题型调度</dd>
+          </dl>
+          <div class="g-foot"><span>3–6 岁</span><span class="cost">成本 <b>★☆☆</b></span></div>
+          <div class="g-ref"><b>参考 ·</b> Baby Games for Kids「Animal Sound」的听辨逻辑，迁移到乐器</div>
+        </div>
+      </article>
+
+      <!-- 6 比一比 -->
+      <article class="g-card" data-priority="p1">
+        <div class="g-stage g-stage--sky">
+          <div class="screen-mock mock-compare">
+            <div class="cp-side">
+              <div class="cp-group"><span>🍓</span><span>🍓</span><span>🍓</span></div>
+            </div>
+            <div class="cp-side is-more">
+              <div class="cp-group"><span>🍓</span><span>🍓</span><span>🍓</span><span>🍓</span><span>🍓</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="g-body">
+          <div class="g-top"><span class="prio prio--p1">P1 · 再下一轮</span><span class="dom dom--sky">数学</span></div>
+          <h3 class="g-name">比一比 <small>Compare</small></h3>
+          <p class="g-play">两边摆上水果或小动物，点「多的那边」或「大的那只」。轮换多少、大小、长短三种题型，答对后两边合在一起跳个舞。</p>
+          <dl class="g-meta">
+            <dt>练什么</dt><dd>数量比较 · 大小知觉 · 数学前概念</dd>
+            <dt>复用</dt><dd>词库 · 朗读 · 彩带</dd>
+            <dt>新做</dt><dd>两栏布局 · 题型调度</dd>
+          </dl>
+          <div class="g-foot"><span>4–5 岁</span><span class="cost">成本 <b>★★☆</b></span></div>
+          <div class="g-ref"><b>参考 ·</b> 宝宝巴士思维、Khan Academy Kids</div>
+        </div>
+      </article>
+
+      <!-- 7 形状配对 -->
+      <article class="g-card" data-priority="p1">
+        <div class="g-stage g-stage--sky">
+          <div class="screen-mock mock-shape">
+            <div class="sq-board">
+              <span class="sq-slot">○</span>
+              <span class="sq-slot">□</span>
+              <span class="sq-slot">△</span>
+              <span class="sq-slot is-filled">★</span>
+            </div>
+            <div class="sq-tray">
+              <span class="sq-p" style="color:#FF7A59">●</span>
+              <span class="sq-p" style="color:#5AA9F8">■</span>
+              <span class="sq-p" style="color:#3FBF9A">▲</span>
+            </div>
+          </div>
+        </div>
+        <div class="g-body">
+          <div class="g-top"><span class="prio prio--p1">P1 · 再下一轮</span><span class="dom dom--sky">数学 / 认知</span></div>
+          <h3 class="g-name">形状配对 <small>Shape Match</small></h3>
+          <p class="g-play">底板上 4 个形状洞（圆、方、三角、星），点一个形状再点一个洞，放对了「咔哒」一声入洞；同时支持直接拖。</p>
+          <dl class="g-meta">
+            <dt>练什么</dt><dd>形状识别 · 空间对应 · 精细动作</dd>
+            <dt>复用</dt><dd>音效合成</dd>
+            <dt>新做</dt><dd>SVG 形状与洞 · 配对判定</dd>
+          </dl>
+          <div class="g-foot"><span>3–4 岁</span><span class="cost">成本 <b>★★☆</b></span></div>
+          <div class="g-ref"><b>参考 ·</b> Happy Little Learners「Shapes」、Baby Games「Shape Sorter」、宝宝巴士拼图</div>
+        </div>
+      </article>
+
+      <!-- 8 规律排排坐 -->
+      <article class="g-card" data-priority="p1">
+        <div class="g-stage g-stage--mint">
+          <div class="screen-mock mock-pattern">
+            <div class="pt-seq"><span>🍎</span><span>🍌</span><span>🍎</span><span>🍌</span><span class="pt-q">?</span></div>
+            <div class="pt-opts"><span>🍎</span><span class="on">🍌</span><span>🍇</span></div>
+          </div>
+        </div>
+        <div class="g-body">
+          <div class="g-top"><span class="prio prio--p1">P1 · 再下一轮</span><span class="dom dom--mint">思维</span></div>
+          <h3 class="g-name">规律排排坐 <small>Pattern</small></h3>
+          <p class="g-play">水果按 ABAB、ABB、AAB 的规律排好，末尾空一格，从 3 个里选出下一个该排谁。答对后整排从头「报数」读一遍。</p>
+          <dl class="g-meta">
+            <dt>练什么</dt><dd>规律识别 · 逻辑推理 · 排序</dd>
+            <dt>复用</dt><dd>词库 · 朗读</dd>
+            <dt>新做</dt><dd>序列生成与 3 选 1</dd>
+          </dl>
+          <div class="g-foot"><span>4–6 岁</span><span class="cost">成本 <b>★☆☆</b></span></div>
+          <div class="g-ref"><b>参考 ·</b> 宝宝巴士思维（排序 / 找规律）、Baby Games「Sequence」</div>
+        </div>
+      </article>
+
+      <!-- 9 情绪脸谱 -->
+      <article class="g-card" data-priority="p1">
+        <div class="g-stage g-stage--teal">
+          <div class="screen-mock mock-emotion">
+            <div class="em-face">😢</div>
+            <div class="em-opts"><span>😀</span><span class="on">😢</span><span>😠</span><span>😲</span></div>
+          </div>
+        </div>
+        <div class="g-body">
+          <div class="g-top"><span class="prio prio--p1">P1 · 再下一轮</span><span class="dom dom--teal">生活 / 情感</span></div>
+          <h3 class="g-name">情绪脸谱 <small>Emotions</small></h3>
+          <p class="g-play">读一句小情境「冰淇淋掉地上了，他什么感觉？」或直接给个表情，从 4 个表情里选对应的；选对后表情会做一个相应的小动作。</p>
+          <dl class="g-meta">
+            <dt>练什么</dt><dd>情绪识别 · 共情 · 情绪词汇</dd>
+            <dt>复用</dt><dd>朗读 · emoji · 彩带</dd>
+            <dt>新做</dt><dd>表情库 + 情境短句</dd>
+          </dl>
+          <div class="g-foot"><span>3–5 岁</span><span class="cost">成本 <b>★★☆</b></span></div>
+          <div class="g-ref"><b>参考 ·</b> Khan Academy Kids 的 SEL 内容、宝宝巴士习惯 / 情绪内容</div>
+        </div>
+      </article>
+
+      <!-- 10 节奏拍拍 -->
+      <article class="g-card" data-priority="p1">
+        <div class="g-stage g-stage--lilac">
+          <div class="screen-mock mock-rhythm">
+            <div class="rh-beats"><i class="on big"></i><i></i><i class="on big"></i><i></i></div>
+            <div class="rh-pad">🥁</div>
+          </div>
+        </div>
+        <div class="g-body">
+          <div class="g-top"><span class="prio prio--p1">P1 · 再下一轮</span><span class="dom dom--lilac">音乐</span></div>
+          <h3 class="g-name">节奏拍拍 <small>Rhythm Tap</small></h3>
+          <p class="g-play">儿歌响起，4 个节拍灯按拍子亮，亮到哪个就点哪个大鼓。幼儿版不判对错只找共鸣，进阶玩法是「模仿 4 拍节奏」。</p>
+          <dl class="g-meta">
+            <dt>练什么</dt><dd>节奏感 · 听觉-动作协调</dd>
+            <dt>复用</dt><dd>儿歌数据 · Web Audio</dd>
+            <dt>新做</dt><dd>节拍调度与拍点</dd>
+          </dl>
+          <div class="g-foot"><span>4–6 岁</span><span class="cost">成本 <b>★★☆</b></span></div>
+          <div class="g-ref"><b>参考 ·</b> 宝宝巴士儿歌律动</div>
+        </div>
+      </article>
+
+      <!-- 11 水果拼图 -->
+      <article class="g-card" data-priority="p2">
+        <div class="g-stage g-stage--rose">
+          <div class="screen-mock mock-puzzle">
+            <div class="pz-board">
+              <span class="pz-cell"><i style="--c:0;--r:0">🍉</i></span>
+              <span class="pz-cell"><i style="--c:1;--r:0">🍉</i></span>
+              <span class="pz-cell"><i style="--c:0;--r:1">🍉</i></span>
+              <span class="pz-hole">?</span>
+            </div>
+            <span class="pz-piece"><i style="--c:1;--r:1">🍉</i></span>
+          </div>
+        </div>
+        <div class="g-body">
+          <div class="g-top"><span class="prio prio--p2">P2 · 跟插画一起上</span><span class="dom dom--rose">认知</span></div>
+          <h3 class="g-name">水果拼图 <small>Puzzle</small></h3>
+          <p class="g-play">从 2×2 开始，4 片、6 片、9 片递进。板子上缺一块，旁边给 3 块候选，点对的那块「咔哒」拼上，整图亮起并朗读单词。</p>
+          <dl class="g-meta">
+            <dt>练什么</dt><dd>部分与整体 · 空间方位 · 观察力</dd>
+            <dt>复用</dt><dd>彩带 · 音效</dd>
+            <dt>新做</dt><dd>SVG 插画切块（等 v0.2 手绘插画）</dd>
+          </dl>
+          <div class="g-foot"><span>4–6 岁</span><span class="cost">成本 <b>★★★</b></span></div>
+          <div class="g-ref"><b>参考 ·</b> 宝宝巴士拼图 / 奇妙拼图世界、Happy Little Learners「Build an Animal 4→16 片」</div>
+        </div>
+      </article>
+
+      <!-- 12 涂色画板 -->
+      <article class="g-card" data-priority="p2">
+        <div class="g-stage g-stage--rose">
+          <div class="screen-mock mock-color">
+            <div class="cl-pic">
+              <svg viewBox="0 0 100 100" width="94" height="94" aria-hidden="true">
+                <rect x="47" y="54" width="6" height="38" rx="3" fill="#7FD9A4"/>
+                <ellipse cx="27" cy="80" rx="14" ry="7" fill="#7FD9A4" transform="rotate(-25 27 80)"/>
+                <ellipse cx="73" cy="80" rx="14" ry="7" fill="#7FD9A4" transform="rotate(25 73 80)"/>
+                <circle cx="50" cy="20" r="12" fill="#FFE0EC" stroke="#3B2E22" stroke-width="2.5"/>
+                <circle cx="76" cy="38" r="12" fill="#FFE0EC" stroke="#3B2E22" stroke-width="2.5"/>
+                <circle cx="66" cy="66" r="12" fill="#FFE0EC" stroke="#3B2E22" stroke-width="2.5"/>
+                <circle cx="34" cy="66" r="12" fill="#FFE0EC" stroke="#3B2E22" stroke-width="2.5"/>
+                <circle cx="24" cy="38" r="12" fill="#FF85AE" stroke="#3B2E22" stroke-width="2.5"/>
+                <circle cx="50" cy="44" r="13" fill="#FFD25A" stroke="#3B2E22" stroke-width="2.5"/>
+              </svg>
+            </div>
+            <div class="cl-palette">
+              <i style="--c:#FF7A59"></i><i style="--c:#FFB43A"></i><i style="--c:#7FD9A4"></i><i style="--c:#72B4FF"></i><i style="--c:#A98CF5" class="on"></i><i style="--c:#FF85AE"></i>
+            </div>
+          </div>
+        </div>
+        <div class="g-body">
+          <div class="g-top"><span class="prio prio--p2">P2 · 跟插画一起上</span><span class="dom dom--rose">创造</span></div>
+          <h3 class="g-name">涂色画板 <small>Coloring</small></h3>
+          <p class="g-play">选一支蜡笔颜色，点画面任意区域就填上色；可随时「重来」。没有对错、没有目标，画完可以存进本机的小画册。</p>
+          <dl class="g-meta">
+            <dt>练什么</dt><dd>色彩认知 · 审美 · 精细动作 · 自由表达</dd>
+            <dt>复用</dt><dd>音效</dd>
+            <dt>新做</dt><dd>8–12 张 SVG 线稿与分区填色</dd>
+          </dl>
+          <div class="g-foot"><span>3–6 岁</span><span class="cost">成本 <b>★★★</b></span></div>
+          <div class="g-ref"><b>参考 ·</b> 宝宝巴士涂色画本 / 小画板、Pok Pok 的自由探索</div>
+        </div>
+      </article>
+
+      <!-- 13 换装小屋 -->
+      <article class="g-card" data-priority="p2">
+        <div class="g-stage g-stage--rose">
+          <div class="screen-mock mock-dress">
+            <div class="dr-doll">
+              <span class="dr-head">🐻</span>
+              <span class="dr-hat">👒</span>
+            </div>
+            <div class="dr-opts"><span class="on">👒</span><span>🧢</span><span>🎩</span><span>🧣</span></div>
+          </div>
+        </div>
+        <div class="g-body">
+          <div class="g-top"><span class="prio prio--p2">P2 · 跟插画一起上</span><span class="dom dom--rose">创造 / 生活</span></div>
+          <h3 class="g-name">换装小屋 <small>Dress Up</small></h3>
+          <p class="g-play">给小熊选帽子、衣服、围巾或雨具，点一下穿上并朗读「红帽子 red hat」。有晴天、下雨、冬天 3 个小场景，顺便教「下雨要穿雨衣」。</p>
+          <dl class="g-meta">
+            <dt>练什么</dt><dd>创造力 · 生活常识 · 衣物与颜色词汇</dd>
+            <dt>复用</dt><dd>朗读 · 彩带</dd>
+            <dt>新做</dt><dd>角色 + 服饰 SVG（随插画一起做）</dd>
+          </dl>
+          <div class="g-foot"><span>3–5 岁</span><span class="cost">成本 <b>★★★</b></span></div>
+          <div class="g-ref"><b>参考 ·</b> Sago Mini「character creator」、Toca Boca、宝宝巴士过家家</div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===================== 推荐节奏 ===================== -->
+  <section id="plan">
+    <h2>推荐的上线节奏</h2>
+    <p class="sec-sub">分三包上，每包都能独立交付、独立验收。第 1 包做完，盒子从 2 个游戏变成 7 个，覆盖记忆、观察、数学、听觉四个维度。</p>
+    <div class="plan-grid">
+      <div class="plan-card plan-card--1">
+        <div class="plan-card__tag">第 1 包 · 零新素材</div>
+        <h3>记忆与耳朵包</h3>
+        <p>全部复用现有词库、朗读、合成音色与彩带奖杯，只写新规则。顺手验证「游戏变多后首页怎么分组」。</p>
+        <div class="plan-games"><span>翻翻乐</span><span>找影子</span><span>听音模仿</span><span>听音辨乐器</span><span>数一数</span></div>
+        <div class="plan-card__note">建议：下一个迭代就做 · 盒子 2 → 7 个游戏</div>
+      </div>
+      <div class="plan-card plan-card--2">
+        <div class="plan-card__tag">第 2 包 · 少量新组件</div>
+        <h3>数学思维包</h3>
+        <p>补数学前概念、规律推理、情绪认知和节奏律动。需要 SVG 形状、表情库和节拍调度三样小东西。</p>
+        <div class="plan-games"><span>比一比</span><span>形状配对</span><span>规律排排坐</span><span>情绪脸谱</span><span>节奏拍拍</span></div>
+        <div class="plan-card__note">建议：第 1 包验收后启动 · 盒子 7 → 12 个游戏</div>
+      </div>
+      <div class="plan-card plan-card--3">
+        <div class="plan-card__tag">第 3 包 · 跟手绘插画一起</div>
+        <h3>美术创造包</h3>
+        <p>拼图、涂色、换装都吃美术素材。和 v0.2「Emoji 换统一手绘 SVG 插画」同一批素材一起做最省。</p>
+        <div class="plan-games"><span>水果拼图</span><span>涂色画板</span><span>换装小屋</span></div>
+        <div class="plan-card__note">建议：等 v0.2 插画完成 · 盒子 12 → 15 个游戏</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 同类参考 ===================== -->
+  <section id="refs">
+    <h2>同类产品参考（真实截图）</h2>
+    <p class="sec-sub">6 家同类产品 + 1 个实体桌游。截图来自公开网络上的应用商店页 / 测评页 / 推广图，只作内部设计参考，不对外分发；版权归各产品方所有。</p>
+    <div class="ref-grid">
+
+      <div class="ref-card">
+        <div class="ref-img"><img src="refs/sago-grid.jpg" alt="Sago Mini World 在平板上的首页网格截图"></div>
+        <div class="ref-body">
+          <div class="ref-head"><span class="ref-name">Sago Mini World · 首页网格</span><span class="ref-badge">入口设计</span></div>
+          <p class="ref-take"><b>可借鉴：</b>游戏多了以后，用「大图标网格」做入口，每个小游戏一张图、一眼选。我们第 1 包上线后首页改版就看它。</p>
+          <div class="ref-src">来源：hongkiat.com（公开测评配图）</div>
+        </div>
+      </div>
+
+      <div class="ref-card">
+        <div class="ref-img"><img src="refs/sago-collage.jpg" alt="Sago Mini World 宣传图：doctor、character creator、farm 三个小游戏"></div>
+        <div class="ref-body">
+          <div class="ref-head"><span class="ref-name">Sago Mini World · 创造与扮演</span><span class="ref-badge">P2 参考</span></div>
+          <p class="ref-take"><b>可借鉴：</b>每个场景就是一个可以自由玩的小世界（换装、医生、农场），卖点是「45+ games」的合集感。<b>不用借鉴：</b>订阅制。</p>
+          <div class="ref-src">来源：hiparenting.com（公开配图）</div>
+        </div>
+      </div>
+
+      <div class="ref-card">
+        <div class="ref-img"><img src="refs/lingokids-count.png" alt="Lingokids 数一数游戏截图：数字 5、三只动物和三个骰子点数选项"></div>
+        <div class="ref-body">
+          <div class="ref-head"><span class="ref-name">Lingokids · 数一数</span><span class="ref-badge">数一数参考</span></div>
+          <p class="ref-take"><b>可借鉴：</b>答案选项用「骰子点数」而不是纯数字——不识字也能答。我们可以做「数字 + 点数」两种选项。</p>
+          <div class="ref-src">来源：lingokids.com（官方页面配图）</div>
+        </div>
+      </div>
+
+      <div class="ref-card">
+        <div class="ref-img"><img src="refs/khan-counting.jpg" alt="Khan Academy Kids 数数游戏截图：树林里标着 1 2 3 4 的角色"></div>
+        <div class="ref-body">
+          <div class="ref-head"><span class="ref-name">Khan Academy Kids · 数数</span><span class="ref-badge">数一数参考</span></div>
+          <p class="ref-take"><b>可借鉴：</b>数字和画面里的角色一一对应，题目完全不靠文字说明；产品卖点是「100% 免费、无广告、无订阅」。</p>
+          <div class="ref-src">来源：xiaohuasheng.cn（公开测评配图）</div>
+        </div>
+      </div>
+
+      <div class="ref-card">
+        <div class="ref-img"><img src="refs/endless-store.webp" alt="Endless Alphabet 的应用商店页面与两张游戏截图"></div>
+        <div class="ref-body">
+          <div class="ref-head"><span class="ref-name">Endless Alphabet · 字母拼词</span><span class="ref-badge">暂不做</span></div>
+          <p class="ref-take"><b>可借鉴：</b>把单词变成会动会叫的小怪物，拼写变成玩；一页讲清「90+ 个单词」的内容量。<b>暂不做</b>拼写，偏 5–6 岁。</p>
+          <div class="ref-src">来源：bestapp.com（应用商店页截图）</div>
+        </div>
+      </div>
+
+      <div class="ref-card">
+        <div class="ref-img"><img src="refs/toca-world.jpg" alt="Toca Boca World 在平板上的角色合影截图"></div>
+        <div class="ref-body">
+          <div class="ref-head"><span class="ref-name">Toca Boca World · 自由扮演</span><span class="ref-badge">P2 参考</span></div>
+          <p class="ref-take"><b>可借鉴：</b>没有任务、没有分数，点谁玩谁。我们的涂色画板、换装小屋也走「无对错、自由玩」路线。</p>
+          <div class="ref-src">来源：eathealthy365.com（公开配图）</div>
+        </div>
+      </div>
+
+      <div class="ref-card">
+        <div class="ref-img"><img src="refs/toca-kid.jpg" alt="一个孩子趴在毛毯上双手操作平板的实拍照片"></div>
+        <div class="ref-body">
+          <div class="ref-head"><span class="ref-name">Toca Boca · 真实使用场景</span><span class="ref-badge">触控规则</span></div>
+          <p class="ref-take"><b>可借鉴：</b>孩子双手握持平板、拇指在屏幕下半区活动——重要按钮要避开屏幕边缘、往中间和下方放，热区要大。</p>
+          <div class="ref-src">来源：theguardian.com 相关文章配图（prox 镜像）</div>
+        </div>
+      </div>
+
+      <div class="ref-card">
+        <div class="ref-img"><img src="refs/babybus-driving.png" alt="宝宝巴士驾驶小游戏截图：方向盘、大按钮、彩色按钮面板"></div>
+        <div class="ref-body">
+          <div class="ref-head"><span class="ref-name">宝宝巴士 · 拟物大控件</span><span class="ref-badge">交互参考</span></div>
+          <p class="ref-take"><b>可借鉴：</b>方向盘、踏板、大旋钮——一个屏幕只让手做一件事，每个控件都大得夸张。<b>不用借鉴：</b>画面信息量偏大，有点「满」。</p>
+          <div class="ref-src">来源：foxdata.com（应用商店截图）</div>
+        </div>
+      </div>
+
+      <div class="ref-card">
+        <div class="ref-img"><img src="refs/babybus-puzzle.jpg" alt="宝宝巴士奇妙拼图世界宣传图：长颈鹿与云朵上的几何形状拼图"></div>
+        <div class="ref-body">
+          <div class="ref-head"><span class="ref-name">宝宝巴士 · 奇妙拼图世界</span><span class="ref-badge">P2 参考</span></div>
+          <p class="ref-take"><b>可借鉴：</b>用几何形状拼出汽车、小船、房子，30 个关卡做递进——这就是「形状配对」的升级版；也说明拼图要按片数分难度。</p>
+          <div class="ref-src">来源：iguor / 伯诚手游网（公开推广图）</div>
+        </div>
+      </div>
+
+      <div class="ref-card">
+        <div class="ref-img"><img src="refs/babybus-coloring.jpg" alt="宝宝巴士涂色画本宣传图：画册里涂好的花朵、西瓜、恐龙"></div>
+        <div class="ref-body">
+          <div class="ref-head"><span class="ref-name">宝宝巴士 · 涂色画本</span><span class="ref-badge">涂色参考</span></div>
+          <p class="ref-take"><b>可借鉴：</b>把作品收进「画册」翻页展示，给孩子「这是我画的」的成就感；界面是大色块 + 大画布。</p>
+          <div class="ref-src">来源：九游云游戏（公开配图）</div>
+        </div>
+      </div>
+
+      <div class="ref-card">
+        <div class="ref-img"><img src="refs/babybus-quiz.jpg" alt="宝宝巴士推广图：包含 6 秒倒计时的答题游戏界面"></div>
+        <div class="ref-body">
+          <div class="ref-head"><span class="ref-name">宝宝巴士 · 计时答题</span><span class="ref-badge ref-badge--warn">反面参考</span></div>
+          <p class="ref-take"><b>不照搬：</b>推广图里出现了「6 秒倒计时」的答题玩法。对 3–6 岁来说倒计时只会制造紧张，我们的找一找和新游戏都不做计时。</p>
+          <div class="ref-src">来源：100手游网（公开推广图）</div>
+        </div>
+      </div>
+
+      <div class="ref-card">
+        <div class="ref-img"><img src="refs/memory-flip.png" alt="实体记忆翻牌桌游产品图：24 张不同难度的卡片"></div>
+        <div class="ref-body">
+          <div class="ref-head"><span class="ref-name">记忆翻牌（实体桌游）</span><span class="ref-badge">翻翻乐参考</span></div>
+          <p class="ref-take"><b>可借鉴：</b>同一套翻牌配对做成 24 张不同难度的卡组——我们的翻翻乐也按「4 对 → 6 对 → 8 对」递进，而不是一上来就满屏。</p>
+          <div class="ref-src">来源：alibaba.com（商品图）</div>
+        </div>
+      </div>
+
+    </div>
+    <p class="ref-note">📁 全部参考图已存到 <code>docs/refs/</code>（13 张，英文文件名）。完整文字说明、筛选标准与来源链接见 <code>docs/GAME-IDEAS.md</code>。</p>
+  </section>
+
+  <!-- ===================== 不做清单 ===================== -->
+  <section id="no">
+    <h2>明确不做 / 暂不做</h2>
+    <p class="sec-sub">候选池越大越要敢删。下面这些看起来热闹，但不符合「复用现有能力、低门槛、无挫败」三条线。</p>
+    <div class="no-card">
+      <div class="no-row"><b>迷宫、接水管、跑酷、切水果</b><span>偏动作与路径规划，和现有词库 / 八音盒复用度低；对 3–4 岁手指控制要求高。</span></div>
+      <div class="no-row"><b>计时答题</b><span>同类产品里有 6 秒倒计时，但那会制造紧张和挫败；我们坚持无计时、无淘汰。</span></div>
+      <div class="no-row"><b>单词拼写 / 字母拼词</b><span>偏 5–6 岁且要字母键盘；v0.3 以后最多做「听首音选字母」的轻量版。</span></div>
+      <div class="no-row"><b>真实动物叫声</b><span>需要真实音频素材，和「零音频文件」的现状冲突；真要做先用朗读读拟声词兜底。</span></div>
+      <div class="no-row"><b>账号、排行榜、多人、内购</b><span>单机优先，保持无广告、无内购、无收集。</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot">
+      <span><b>小盒子 · 游戏扩建规划板</b> · v0.1 草案 · 2026-12-22</span>
+      <span>配套文档：<b>docs/GAME-IDEAS.md</b>（文字版）· 产品需求：<b>docs/PRD.md</b> · UI 规范：<b>docs/UI-DESIGN.md</b></span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.f-btn'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.g-card'));
+  var counter = document.getElementById('shown-count');
+  btns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var f = btn.getAttribute('data-filter');
+      btns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+      var shown = 0;
+      cards.forEach(function (c) {
+        var show = (f === 'all' || c.getAttribute('data-priority') === f);
+        c.hidden = !show;
+        if (show) shown += 1;
+      });
+      counter.textContent = shown;
+    });
+  });
+})();
+</script>
+</body>
+</html>

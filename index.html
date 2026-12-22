@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#FFF6E6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="小盒子 · 给 3–6 岁幼儿的益智游戏盒：识图卡片、找一找、翻翻乐、找影子、数一数、八音盒、听音模仿、听音辨乐器">
+<title>小盒子 · 幼儿益智游戏盒</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <button type="button" class="round-btn" id="btn-back" aria-label="返回">
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+      <path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+  <div class="title-chip"><span id="page-title">小盒子</span></div>
+  <button type="button" class="round-btn" id="btn-sound" aria-label="关闭声音" aria-pressed="false">
+    <svg class="ico ico-sound" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+      <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/>
+      <path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+    <svg class="ico ico-mute" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+      <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/>
+      <path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+  </button>
+</header>
+
+<main id="main">
+
+  <!-- ============ 页面一：游戏盒子首页 ============ -->
+  <section class="screen" id="screen-home" aria-labelledby="home-title">
+    <div class="wrap home">
+      <div class="home__hero">
+        <h1 class="home__title" id="home-title">小盒子</h1>
+        <p class="home__sub">幼儿益智游戏盒 · 点一点，听一听，玩一玩</p>
+      </div>
+      <section class="home-sec" aria-labelledby="home-recent-title">
+        <div class="home-sec__head">
+          <h2 class="home-sec__title" id="home-recent-title">🕒 最近在玩</h2>
+          <span class="home-sec__hint">点一下接着玩</span>
+        </div>
+        <div class="home__grid home__recent" id="home-recent"></div>
+      </section>
+      <section class="home-sec" aria-labelledby="home-all-title">
+        <div class="home-sec__head">
+          <h2 class="home-sec__title" id="home-all-title">🧩 全部游戏</h2>
+          <span class="home-sec__hint" id="home-total">按领域分组</span>
+        </div>
+        <div class="home__domains" id="home-domains"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============ 页面二：识图卡片 ============ -->
+  <section class="screen" id="screen-cards" aria-label="识图卡片">
+    <div class="wrap">
+      <div class="tabbar" role="tablist" aria-label="分类">
+        <button type="button" class="tab" role="tab" data-cat="fruit" aria-selected="true">🍎 水果</button>
+        <button type="button" class="tab" role="tab" data-cat="veg" aria-selected="false">🥕 蔬菜</button>
+        <button type="button" class="tab" role="tab" data-cat="food" aria-selected="false">🍞 食物</button>
+      </div>
+      <div class="cards-toolbar">
+        <span class="cards-hint">点一下卡片，听一听怎么读</span>
+        <button type="button" class="pill-btn pill-btn--primary" id="btn-quiz">🎯 找一找</button>
+      </div>
+      <div class="cards-grid" id="cards-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============ 页面三：找一找 ============ -->
+  <section class="screen" id="screen-quiz" aria-label="找一找">
+    <div class="wrap quiz">
+      <div class="quiz__bar" id="quiz-bar">
+        <span class="quiz__count">第 <b id="quiz-qi">1</b> / <span id="quiz-total">6</span> 题</span>
+        <div class="quiz__dots" id="quiz-dots" aria-hidden="true"></div>
+      </div>
+
+      <div class="quiz__stage" id="quiz-stage">
+        <div class="quiz__prompt">
+          <span class="quiz__prompt-text" id="quiz-prompt">找一找：香蕉</span>
+          <button type="button" class="quiz__repeat" id="quiz-repeat">🔊 再听</button>
+        </div>
+        <div class="quiz__options" id="quiz-options"></div>
+      </div>
+
+      <div class="quiz__done" id="quiz-done" hidden>
+        <div class="quiz__trophy" aria-hidden="true">🏆</div>
+        <h2 class="quiz__done-title">太棒了！</h2>
+        <div class="quiz__stars" id="quiz-stars" aria-hidden="true"></div>
+        <p class="quiz__score" id="quiz-score">你一次答对了 6 / 6 题</p>
+        <div class="quiz__done-btns">
+          <button type="button" class="pill-btn pill-btn--primary pill-btn--big" id="quiz-again">再玩一次</button>
+          <button type="button" class="pill-btn pill-btn--big" id="quiz-back">回去看卡片</button>
+        </div>
+      </div>
+
+      <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============ 页面四：八音盒 ============ -->
+  <section class="screen" id="screen-music" aria-label="八音盒">
+    <div class="wrap music">
+      <div class="music-box">
+        <div class="music-box__head">
+          <span class="music-box__title">🎀 八音盒</span>
+          <span class="music-box__deco" aria-hidden="true"><i>♪</i><i>♫</i><i>♪</i></span>
+        </div>
+        <div class="piano" id="piano">
+          <div class="piano__keys" id="piano-keys"></div>
+        </div>
+      </div>
+
+      <div class="music-controls">
+        <div class="control-row">
+          <span class="control-label">音色</span>
+          <div class="chips" id="timbre-row" role="group" aria-label="音色">
+            <button type="button" class="chip is-active" data-timbre="musicbox" aria-pressed="true">🎵 八音盒</button>
+            <button type="button" class="chip" data-timbre="piano" aria-pressed="false">🎹 小钢琴</button>
+            <button type="button" class="chip" data-timbre="xylophone" aria-pressed="false">🎋 木琴</button>
+          </div>
+        </div>
+        <div class="control-row">
+          <span class="control-label">儿歌</span>
+          <div class="songs" id="song-row"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 页面五：翻翻乐（记忆配对）============ -->
+  <section class="screen" id="screen-memory" aria-label="翻翻乐">
+    <div class="wrap game-wrap">
+      <div class="round-bar">
+        <span class="round-count">已找到 <b id="mem-found">0</b> / <span id="mem-pairs">6</span> 对</span>
+        <button type="button" class="pill-btn pill-btn--sm" id="mem-restart">🔄 重新开始</button>
+      </div>
+      <div class="memory-grid" id="mem-grid"></div>
+      <div class="done-panel" id="mem-done" hidden>
+        <div class="done-panel__emoji" aria-hidden="true">🎉</div>
+        <h2 class="done-panel__title">全部找到啦！</h2>
+        <p class="done-panel__sub" id="mem-done-sub">你翻开了 6 对卡片</p>
+        <div class="done-btns">
+          <button type="button" class="pill-btn pill-btn--primary pill-btn--big" id="mem-again">再玩一次</button>
+          <button type="button" class="pill-btn pill-btn--big" data-go="#/home">回到首页</button>
+        </div>
+      </div>
+      <div class="confetti-layer" id="mem-confetti" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============ 页面六：找影子 ============ -->
+  <section class="screen" id="screen-shadow" aria-label="找影子">
+    <div class="wrap game-wrap">
+      <div class="round-bar">
+        <span class="round-count">第 <b id="sh-qi">1</b> / <span id="sh-total">6</span> 题</span>
+        <div class="quiz__dots" id="sh-dots" aria-hidden="true"></div>
+      </div>
+      <div class="shadow-stage" id="sh-stage">
+        <div class="shadow-target" aria-hidden="true"><span id="sh-target">🍌</span></div>
+        <div class="quiz__prompt">
+          <span class="quiz__prompt-text quiz__prompt-text--sm" id="sh-prompt">它的影子是哪一个？</span>
+          <button type="button" class="quiz__repeat" id="sh-repeat">🔊 再听</button>
+        </div>
+        <div class="shadow-opts" id="sh-opts"></div>
+      </div>
+      <div class="done-panel" id="sh-done" hidden>
+        <div class="done-panel__emoji" aria-hidden="true">🏆</div>
+        <h2 class="done-panel__title">太棒了！</h2>
+        <div class="done-panel__stars" id="sh-stars" aria-hidden="true"></div>
+        <p class="done-panel__sub" id="sh-score"></p>
+        <div class="done-btns">
+          <button type="button" class="pill-btn pill-btn--primary pill-btn--big" id="sh-again">再玩一次</button>
+          <button type="button" class="pill-btn pill-btn--big" data-go="#/home">回到首页</button>
+        </div>
+      </div>
+      <div class="confetti-layer" id="sh-confetti" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============ 页面七：听音模仿（八音盒 Simon）============ -->
+  <section class="screen" id="screen-simon" aria-label="听音模仿">
+    <div class="wrap game-wrap">
+      <div class="round-bar">
+        <span class="round-count">第 <b id="si-round">1</b> / 5 关 · 听 <b id="si-len">2</b> 个音</span>
+        <button type="button" class="pill-btn pill-btn--sm" id="si-replay">🔊 再听一遍</button>
+      </div>
+      <div class="simon-status" id="si-status">仔细听，然后照着按一遍</div>
+      <div class="simon-keys" id="si-keys"></div>
+      <div class="done-panel" id="si-done" hidden>
+        <div class="done-panel__emoji" aria-hidden="true">🏆</div>
+        <h2 class="done-panel__title">太棒了！</h2>
+        <p class="done-panel__sub" id="si-score">你闯过了全部 5 关，是小音乐家啦！</p>
+        <div class="done-btns">
+          <button type="button" class="pill-btn pill-btn--primary pill-btn--big" id="si-again">再玩一次</button>
+          <button type="button" class="pill-btn pill-btn--big" data-go="#/home">回到首页</button>
+        </div>
+      </div>
+      <div class="confetti-layer" id="si-confetti" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============ 页面八：数一数 ============ -->
+  <section class="screen" id="screen-count" aria-label="数一数">
+    <div class="wrap game-wrap">
+      <div class="round-bar">
+        <span class="round-count">第 <b id="ct-qi">1</b> / <span id="ct-total">6</span> 题</span>
+        <div class="quiz__dots" id="ct-dots" aria-hidden="true"></div>
+      </div>
+      <div class="count-stage" id="ct-stage">
+        <div class="quiz__prompt">
+          <span class="quiz__prompt-text quiz__prompt-text--sm" id="ct-prompt">数一数，有几个苹果？</span>
+          <button type="button" class="quiz__repeat" id="ct-repeat">🔊 再听</button>
+        </div>
+        <div class="count-fruits" id="ct-fruits"></div>
+        <div class="count-opts" id="ct-opts"></div>
+      </div>
+      <div class="done-panel" id="ct-done" hidden>
+        <div class="done-panel__emoji" aria-hidden="true">🏆</div>
+        <h2 class="done-panel__title">太棒了！</h2>
+        <div class="done-panel__stars" id="ct-stars" aria-hidden="true"></div>
+        <p class="done-panel__sub" id="ct-score"></p>
+        <div class="done-btns">
+          <button type="button" class="pill-btn pill-btn--primary pill-btn--big" id="ct-again">再玩一次</button>
+          <button type="button" class="pill-btn pill-btn--big" data-go="#/home">回到首页</button>
+        </div>
+      </div>
+      <div class="confetti-layer" id="ct-confetti" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============ 页面九：听音辨乐器 ============ -->
+  <section class="screen" id="screen-timbre" aria-label="听音辨乐器">
+    <div class="wrap game-wrap">
+      <div class="round-bar">
+        <span class="round-count">第 <b id="tb-qi">1</b> / <span id="tb-total">6</span> 题</span>
+        <div class="quiz__dots" id="tb-dots" aria-hidden="true"></div>
+      </div>
+      <div class="timbre-stage" id="tb-stage">
+        <button type="button" class="timbre-play" id="tb-play" aria-label="听一听，再听一遍">
+          <span class="timbre-play__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="timbre-play__label">🔊 听一听</span>
+        </button>
+        <div class="quiz__prompt">
+          <span class="quiz__prompt-text quiz__prompt-text--sm">这是什么乐器的声音？</span>
+        </div>
+        <div class="timbre-opts" id="tb-opts">
+          <button type="button" class="timbre-opt" data-timbre="musicbox"><span class="timbre-opt__ico" aria-hidden="true">🎵</span><span class="timbre-opt__name">八音盒</span></button>
+          <button type="button" class="timbre-opt" data-timbre="piano"><span class="timbre-opt__ico" aria-hidden="true">🎹</span><span class="timbre-opt__name">小钢琴</span></button>
+          <button type="button" class="timbre-opt" data-timbre="xylophone"><span class="timbre-opt__ico" aria-hidden="true">🎋</span><span class="timbre-opt__name">木琴</span></button>
+        </div>
+      </div>
+      <div class="done-panel" id="tb-done" hidden>
+        <div class="done-panel__emoji" aria-hidden="true">🏆</div>
+        <h2 class="done-panel__title">太棒了！</h2>
+        <div class="done-panel__stars" id="tb-stars" aria-hidden="true"></div>
+        <p class="done-panel__sub" id="tb-score"></p>
+        <div class="done-btns">
+          <button type="button" class="pill-btn pill-btn--primary pill-btn--big" id="tb-again">再玩一次</button>
+          <button type="button" class="pill-btn pill-btn--big" data-go="#/home">回到首页</button>
+        </div>
+      </div>
+      <div class="confetti-layer" id="tb-confetti" aria-hidden="true"></div>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/games.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

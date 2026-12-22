@@ -1,0 +1,16 @@
+# 系统与编辑器杂项
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 本地工作记忆 / 走查临时目录（不入库）
+.workbuddy/
+.edge-tmp/
+shots/
+shots-tmp/
+qa-tmp/
+searched-images/
+*.log
+
+# 同类产品参考截图：仅作内部参考、不再分发（仓库为公开仓库，故排除）
+docs/refs/
