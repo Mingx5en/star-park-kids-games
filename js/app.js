@@ -394,9 +394,9 @@
       if (speakingEl === btn) speakingEl = null;
     }, 1800);
 
-    Sound.Speech.speak([
-      { text: word.zh, lang: 'zh' },
-      { text: word.en, lang: 'en' }
+    Sound.Speech.say([
+      { key: 'w_' + word.id + '_zh', text: word.zh, lang: 'zh' },
+      { key: 'w_' + word.id + '_en', text: word.en, lang: 'en' }
     ]);
     warnIfNoVoice();
   }
@@ -516,9 +516,9 @@
   }
 
   function speakQuestion(q) {
-    Sound.Speech.speak([
-      { text: '找一找，' + q.target.zh + '在哪里呀？', lang: 'zh' },
-      { text: q.target.en, lang: 'en' }
+    Sound.Speech.say([
+      { key: 'q_quiz_' + q.target.id, text: '找一找，' + q.target.zh + '在哪里呀？', lang: 'zh', gap: 220 },
+      { key: 'w_' + q.target.id + '_en', text: q.target.en, lang: 'en' }
     ]);
     warnIfNoVoice();
   }
@@ -609,9 +609,13 @@
 
       Sound.sfx('correct');
       Sound.sfx('sparkle');
-      Sound.Speech.speak([
-        { text: quiz.firstTry ? '答对啦！' : '对啦！', lang: 'zh' },
-        { text: word.en, lang: 'en' }
+      Sound.Speech.say([
+        {
+          key: quiz.firstTry ? 's_da_dui_la' : 's_dui_la',
+          text: quiz.firstTry ? '答对啦！' : '对啦！',
+          lang: 'zh', gap: 160
+        },
+        { key: 'w_' + word.id + '_en', text: word.en, lang: 'en' }
       ]);
       burstConfetti(btn);
       updateDots();
@@ -627,7 +631,7 @@
     } else {
       quiz.firstTry = false;
       Sound.sfx('wrong');
-      Sound.Speech.speak([{ text: '再找找看', lang: 'zh' }]);
+      Sound.Speech.say([{ key: 's_zai_zhao', text: '再找找看', lang: 'zh' }]);
 
       btn.classList.remove('is-wrong');
       reflow(btn);
@@ -645,9 +649,7 @@
     $('#quiz-bar').hidden = true;
 
     Sound.sfx('win');
-    Sound.Speech.speak([
-      { text: '太棒了！你一次答对了' + quiz.score + '题！', lang: 'zh' }
-    ]);
+    Sound.Speech.say([Sound.Speech.scorePart(quiz.score)]);
 
     var total = quiz.list.length;
     var stars = $('#quiz-stars');

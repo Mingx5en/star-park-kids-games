@@ -143,9 +143,17 @@
   function pluralEn(en) {
     if (UNCOUNTABLE[en]) return en;
     if (/(s|x|z|ch|sh)$/.test(en)) return en + 'es';
+    if (/(tomato|potato)$/.test(en)) return en + 'es';
     if (/[^aeiou]y$/.test(en)) return en.slice(0, -1) + 'ies';
     return en + 's';
   }
+
+  /* 数一数：中文数量词 / 英文数字（与录音包拼接口径一致） */
+  var COUNT_ZH = ['', '一个', '两个', '三个', '四个', '五个', '六个', '七个', '八个', '九个', '十个'];
+  var COUNT_EN = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+
+  /* 数一数词池剔除不可数/量词不搭的 3 个词（Q2 定稿，与录音清单一致） */
+  var COUNT_SKIP = { rice: 1, milk: 1, noodles: 1 };
 
   /* ==========================================================================
    * 1. 翻翻乐 · Memory Match
@@ -235,9 +243,9 @@
 
       // 翻开第一张：读这个词
       if (this.open.length === 1) {
-        Sound.Speech.speak([
-          { text: card.word.zh, lang: 'zh' },
-          { text: card.word.en, lang: 'en' }
+        Sound.Speech.say([
+          { key: 'w_' + card.word.id + '_zh', text: card.word.zh, lang: 'zh' },
+          { key: 'w_' + card.word.id + '_en', text: card.word.en, lang: 'en' }
         ]);
         return;
       }
@@ -262,9 +270,10 @@
           self.found += 1;
           $('#mem-found').textContent = String(self.found);
           Sound.sfx('correct');
-          Sound.Speech.speak([
-            { text: '对啦！' + wa.zh, lang: 'zh' },
-            { text: wa.en, lang: 'en' }
+          Sound.Speech.say([
+            { key: 's_dui_la', text: '对啦！', lang: 'zh', gap: 160 },
+            { key: 'w_' + wa.id + '_zh', text: wa.zh, lang: 'zh' },
+            { key: 'w_' + wa.id + '_en', text: wa.en, lang: 'en' }
           ]);
           burstIn($('#mem-confetti'), b.btn, 8);
           self.lock = false;
@@ -273,9 +282,9 @@
           }
         }, 380);
       } else {
-        Sound.Speech.speak([
-          { text: wb.zh, lang: 'zh' },
-          { text: wb.en, lang: 'en' }
+        Sound.Speech.say([
+          { key: 'w_' + wb.id + '_zh', text: wb.zh, lang: 'zh' },
+          { key: 'w_' + wb.id + '_en', text: wb.en, lang: 'en' }
         ]);
         addTimer('memory', function () {
           a.btn.classList.remove('is-open');
@@ -292,7 +301,7 @@
       $('#mem-done').hidden = false;
       $('#mem-done-sub').textContent = '你翻开了 ' + this.PAIRS + ' 对卡片';
       Sound.sfx('win');
-      Sound.Speech.speak([{ text: '太棒了，全部找到啦！', lang: 'zh' }]);
+      Sound.Speech.say([{ key: 's_quanbu', text: '太棒了，全部找到啦！', lang: 'zh' }]);
     }
   };
 
@@ -368,8 +377,8 @@
 
     speakQuestion: function () {
       if (!this.q) return;
-      Sound.Speech.speak([
-        { text: this.q.target.zh + '的影子是哪一个？', lang: 'zh' }
+      Sound.Speech.say([
+        { key: 'q_shadow_' + this.q.target.id, text: this.q.target.zh + '的影子是哪一个？', lang: 'zh' }
       ]);
     },
 
@@ -386,9 +395,9 @@
         $('#sh-opts').classList.add('has-result');
         Sound.sfx('correct');
         addTimer('shadow', function () { Sound.sfx('sparkle'); }, 140);
-        Sound.Speech.speak([
-          { text: '对啦！这是' + word.zh, lang: 'zh' },
-          { text: word.en, lang: 'en' }
+        Sound.Speech.say([
+          { key: 'ok_shadow_' + word.id, text: '对啦！这是' + word.zh, lang: 'zh', gap: 200 },
+          { key: 'w_' + word.id + '_en', text: word.en, lang: 'en' }
         ]);
         burstIn($('#sh-confetti'), btn, 10);
         updateDots($('#sh-dots'), this.index, true);
@@ -400,7 +409,7 @@
       } else {
         this.firstTry = false;
         Sound.sfx('wrong');
-        Sound.Speech.speak([{ text: '再找找看', lang: 'zh' }]);
+        Sound.Speech.say([{ key: 's_zai_zhao', text: '再找找看', lang: 'zh' }]);
         btn.classList.remove('is-wrong');
         reflow(btn);
         btn.classList.add('is-wrong');
@@ -421,7 +430,7 @@
         sub: '你一次答对了 ' + this.score + ' / ' + this.rounds.length + ' 题'
       });
       Sound.sfx('win');
-      Sound.Speech.speak([{ text: '太棒了！你一次答对了' + this.score + '题！', lang: 'zh' }]);
+      Sound.Speech.say([Sound.Speech.scorePart(this.score)]);
     }
   };
 
@@ -558,7 +567,7 @@
         self.phase = 'input';
         self.inputIdx = 0;
         self.setStatus('轮到你啦！照着按一遍');
-        Sound.Speech.speak([{ text: '该你啦', lang: 'zh' }]);
+        Sound.Speech.say([{ key: 's_gai_ni_la', text: '该你啦', lang: 'zh' }]);
       }, endAt);
     },
 
@@ -584,7 +593,7 @@
           this.phase = 'success';
           this.setStatus('答对啦！');
           Sound.sfx('correct');
-          Sound.Speech.speak([{ text: '答对啦！', lang: 'zh' }]);
+          Sound.Speech.say([{ key: 's_da_dui_la', text: '答对啦！', lang: 'zh' }]);
           burstIn($('#si-confetti'), el, 10);
           if (this.round >= this.MAX_ROUNDS) {
             addTimer('simon', function () { self.finish(); }, 1000);
@@ -606,7 +615,7 @@
         el.classList.remove('is-wrong');
         reflow(el);
         el.classList.add('is-wrong');
-        Sound.Speech.speak([{ text: '没关系，再听一遍', lang: 'zh' }]);
+        Sound.Speech.say([{ key: 's_mei_guanxi', text: '没关系，再听一遍', lang: 'zh' }]);
         addTimer('simon', function () {
           el.classList.remove('is-wrong');
           if (self.phase === 'wait') self.playSeq();
@@ -631,7 +640,7 @@
       $('#si-score').textContent = '你闯过了全部 ' + this.MAX_ROUNDS + ' 关，是小音乐家啦！';
       $('#si-done').hidden = false;
       Sound.sfx('win');
-      Sound.Speech.speak([{ text: '太棒了，你闯过了全部' + this.MAX_ROUNDS + '关！', lang: 'zh' }]);
+      Sound.Speech.say([{ key: 's_guan', text: '太棒了，你闯过了全部' + this.MAX_ROUNDS + '关！', lang: 'zh' }]);
     }
   };
 
@@ -657,7 +666,8 @@
 
     start: function () {
       clearTimers('count');
-      var words = shuffle(LB.WORDS).slice(0, this.TOTAL);
+      var pool = LB.WORDS.filter(function (w) { return !COUNT_SKIP[w.id]; });
+      var words = shuffle(pool).slice(0, this.TOTAL);
       this.rounds = [];
       for (var i = 0; i < this.TOTAL; i++) {
         // 难度递进：前 2 题 1–4，中间 2 题 2–7，最后 2 题 4–10
@@ -736,8 +746,8 @@
 
     speakPrompt: function () {
       if (!this.round) return;
-      Sound.Speech.speak([
-        { text: '数一数，有几个' + this.round.word.zh + '？', lang: 'zh' }
+      Sound.Speech.say([
+        { key: 'q_count_' + this.round.word.id, text: '数一数，有几个' + this.round.word.zh + '？', lang: 'zh' }
       ]);
     },
 
@@ -774,9 +784,12 @@
 
         Sound.sfx('correct');
         addTimer('count', function () { Sound.sfx('sparkle'); }, 150);
-        Sound.Speech.speak([
-          { text: '对啦！' + r.n + '个' + r.word.zh, lang: 'zh' },
-          { text: r.n + ' ' + pluralEn(r.word.en), lang: 'en' }
+        Sound.Speech.say([
+          { key: 's_dui_la', text: '对啦！', lang: 'zh', gap: 180 },
+          { key: 'n_zh_' + r.n, text: COUNT_ZH[r.n], lang: 'zh', gap: 140 },
+          { key: 'w_' + r.word.id + '_zh', text: r.word.zh, lang: 'zh', gap: 280 },
+          { key: 'n_en_' + r.n, text: COUNT_EN[r.n], lang: 'en', gap: 140 },
+          { key: 'w_' + r.word.id + '_en_pl', text: pluralEn(r.word.en), lang: 'en' }
         ]);
         burstIn($('#ct-confetti'), btn, 12);
         updateDots($('#ct-dots'), this.index, true);
@@ -789,7 +802,7 @@
       } else {
         this.firstTry = false;
         Sound.sfx('wrong');
-        Sound.Speech.speak([{ text: '再数一数吧', lang: 'zh' }]);
+        Sound.Speech.say([{ key: 's_zai_shu', text: '再数一数吧', lang: 'zh' }]);
         btn.classList.remove('is-wrong');
         reflow(btn);
         btn.classList.add('is-wrong');
@@ -810,7 +823,7 @@
         sub: '你一次答对了 ' + this.score + ' / ' + this.rounds.length + ' 题'
       });
       Sound.sfx('win');
-      Sound.Speech.speak([{ text: '太棒了！你一次答对了' + this.score + '题！', lang: 'zh' }]);
+      Sound.Speech.say([Sound.Speech.scorePart(this.score)]);
     }
   };
 
@@ -922,7 +935,7 @@
         $('#tb-opts').classList.add('has-result');
         Sound.sfx('correct');
         addTimer('timbre', function () { Sound.sfx('sparkle'); }, 150);
-        Sound.Speech.speak([{ text: '对啦！这是' + TIMBRE_META[r.timbre].name, lang: 'zh' }]);
+        Sound.Speech.say([{ key: 'ok_timbre_' + r.timbre, text: '对啦！这是' + TIMBRE_META[r.timbre].name, lang: 'zh' }]);
         burstIn($('#tb-confetti'), btn, 10);
         updateDots($('#tb-dots'), this.index, true);
 
@@ -942,7 +955,7 @@
       } else {
         this.firstTry = false;
         Sound.sfx('wrong');
-        Sound.Speech.speak([{ text: '再听一听，这是哪种乐器呀？', lang: 'zh' }]);
+        Sound.Speech.say([{ key: 's_zai_ting', text: '再听一听，这是哪种乐器呀？', lang: 'zh' }]);
         btn.classList.remove('is-wrong');
         reflow(btn);
         btn.classList.add('is-wrong');
@@ -966,7 +979,7 @@
         sub: '你一次答对了 ' + this.score + ' / ' + this.rounds.length + ' 题'
       });
       Sound.sfx('win');
-      Sound.Speech.speak([{ text: '太棒了！你一次答对了' + this.score + '题！', lang: 'zh' }]);
+      Sound.Speech.say([Sound.Speech.scorePart(this.score)]);
     }
   };
 

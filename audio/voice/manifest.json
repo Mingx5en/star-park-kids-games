@@ -1,0 +1,1954 @@
+{
+  "version": "1.0",
+  "generated": "2026-12-24",
+  "status": "script-locked; 音频待生成（Q4=AI 生成，Q5=温柔妈妈声）",
+  "voice": {
+    "role": "温柔妈妈声",
+    "gender": "female",
+    "language": "zh-CN + en-US",
+    "description": "28–35 岁温柔妈妈，中低偏柔、气声少、带微笑；比播音慢约 10–15%。同一音色贯穿全部条目。",
+    "aiBaseline": {
+      "rate": "-8%",
+      "pitch": "-3Hz",
+      "zhSpeed": "约 3.7 字/秒",
+      "enSpeed": "约 1.9 音节/秒"
+    }
+  },
+  "format": {
+    "container": "mp3",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrate": "96-128kbps",
+    "loudness": "-16 LUFS",
+    "truePeak": "-1 dBFS"
+  },
+  "baseDir": "audio/voice/",
+  "counts": {
+    "entries": 232,
+    "files": 226,
+    "reused": 6
+  },
+  "dialogue": {
+    "countAnswer": {
+      "zh": [
+        "s_dui_la",
+        "n_zh_{n}",
+        "w_{id}_zh"
+      ],
+      "en": [
+        "n_en_{n}",
+        "w_{id}_en_pl"
+      ],
+      "gapMs": 240
+    }
+  },
+  "countPool": [
+    "apple",
+    "banana",
+    "grape",
+    "watermelon",
+    "strawberry",
+    "orange",
+    "peach",
+    "pear",
+    "pineapple",
+    "cherry",
+    "carrot",
+    "broccoli",
+    "tomato",
+    "corn",
+    "cucumber",
+    "eggplant",
+    "potato",
+    "pumpkin",
+    "bread",
+    "egg",
+    "dumpling",
+    "pizza",
+    "hamburger",
+    "cookie",
+    "cake"
+  ],
+  "entries": [
+    {
+      "key": "w_apple_zh",
+      "file": "words/w_apple_zh.mp3",
+      "text": "苹果",
+      "lang": "zh-CN",
+      "group": "word",
+      "style": "warm"
+    },
+    {
+      "key": "w_apple_en",
+      "file": "words/w_apple_en.mp3",
+      "text": "apple",
+      "lang": "en-US",
+      "group": "word",
+      "style": "clear"
+    },
+    {
+      "key": "w_banana_zh",
+      "file": "words/w_banana_zh.mp3",
+      "text": "香蕉",
+      "lang": "zh-CN",
+      "group": "word",
+      "style": "warm"
+    },
+    {
+      "key": "w_banana_en",
+      "file": "words/w_banana_en.mp3",
+      "text": "banana",
+      "lang": "en-US",
+      "group": "word",
+      "style": "clear"
+    },
+    {
+      "key": "w_grape_zh",
+      "file": "words/w_grape_zh.mp3",
+      "text": "葡萄",
+      "lang": "zh-CN",
+      "group": "word",
+      "style": "warm"
+    },
+    {
+      "key": "w_grape_en",
+      "file": "words/w_grape_en.mp3",
+      "text": "grape",
+      "lang": "en-US",
+      "group": "word",
+      "style": "clear"
+    },
+    {
+      "key": "w_watermelon_zh",
+      "file": "words/w_watermelon_zh.mp3",
+      "text": "西瓜",
+      "lang": "zh-CN",
+      "group": "word",
+      "style": "warm"
+    },
+    {
+      "key": "w_watermelon_en",
+      "file": "words/w_watermelon_en.mp3",
+      "text": "watermelon",
+      "lang": "en-US",
+      "group": "word",
+      "style": "clear"
+    },
+    {
+      "key": "w_strawberry_zh",
+      "file": "words/w_strawberry_zh.mp3",
+      "text": "草莓",
+      "lang": "zh-CN",
+      "group": "word",
+      "style": "warm"
+    },
+    {
+      "key": "w_strawberry_en",
+      "file": "words/w_strawberry_en.mp3",
+      "text": "strawberry",
+      "lang": "en-US",
+      "group": "word",
+      "style": "clear"
+    },
+    {
+      "key": "w_orange_zh",
+      "file": "words/w_orange_zh.mp3",
+      "text": "橙子",
+      "lang": "zh-CN",
+      "group": "word",
+      "style": "warm"
+    },
+    {
+      "key": "w_orange_en",
+      "file": "words/w_orange_en.mp3",
+      "text": "orange",
+      "lang": "en-US",
+      "group": "word",
+      "style": "clear"
+    },
+    {
+      "key": "w_peach_zh",
+      "file": "words/w_peach_zh.mp3",
+      "text": "桃子",
+      "lang": "zh-CN",
+      "group": "word",
+      "style": "warm"
+    },
+    {
+      "key": "w_peach_en",
+      "file": "words/w_peach_en.mp3",
+      "text": "peach",
+      "lang": "en-US",
+      "group": "word",
+      "style": "clear"
+    },
+    {
+      "key": "w_pear_zh",
+      "file": "words/w_pear_zh.mp3",
+      "text": "梨",
+      "lang": "zh-CN",
+      "group": "word",
+      "style": "warm"
+    },
+    {
+      "key": "w_pear_en",
+      "file": "words/w_pear_en.mp3",
+      "text": "pear",
+      "lang": "en-US",
+      "group": "word",
+      "style": "clear"
+    },
+    {
+      "key": "w_pineapple_zh",
+      "file": "words/w_pineapple_zh.mp3",
+      "text": "菠萝",
+      "lang": "zh-CN",
+      "group": "word",
+      "style": "warm"
+    },
+    {
+      "key": "w_pineapple_en",
+      "file": "words/w_pineapple_en.mp3",
+      "text": "pineapple",
+      "lang": "en-US",
+      "group": "word",
+      "style": "clear"
+    },
+    {
+      "key": "w_cherry_zh",
+      "file": "words/w_cherry_zh.mp3",
+      "text": "樱桃",
+      "lang": "zh-CN",
+      "group": "word",
+      "style": "warm"
+    },
+    {
+      "key": "w_cherry_en",
+      "file": "words/w_cherry_en.mp3",
+      "text": "cherry",
+      "lang": "en-US",
+      "group": "word",
+      "style": "clear"
+    },
+    {
+      "key": "w_carrot_zh",
+      "file": "words/w_carrot_zh.mp3",
+      "text": "胡萝卜",
+      "lang": "zh-CN",
+      "group": "word",
+      "style": "warm"
+    },
+    {
+      "key": "w_carrot_en",
+      "file": "words/w_carrot_en.mp3",
+      "text": "carrot",
+      "lang": "en-US",
+      "group": "word",
+      "style": "clear"
+    },
+    {
+      "key": "w_broccoli_zh",
+      "file": "words/w_broccoli_zh.mp3",
+      "text": "西兰花",
+      "lang": "zh-CN",
+      "group": "word",
+      "style": "warm"
+    },
+    {
+      "key": "w_broccoli_en",
+      "file": "words/w_broccoli_en.mp3",
+      "text": "broccoli",
+      "lang": "en-US",
+      "group": "word",
+      "style": "clear"
+    },
+    {
+      "key": "w_tomato_zh",
+      "file": "words/w_tomato_zh.mp3",
+      "text": "西红柿",
+      "lang": "zh-CN",
+      "group": "word",
+      "style": "warm"
+    },
+    {
+      "key": "w_tomato_en",
+      "file": "words/w_tomato_en.mp3",
+      "text": "tomato",
+      "lang": "en-US",
+      "group": "word",
+      "style": "clear"
+    },
+    {
+      "key": "w_corn_zh",
+      "file": "words/w_corn_zh.mp3",
+      "text": "玉米",
+      "lang": "zh-CN",
+      "group": "word",
+      "style": "warm"
+    },
+    {
+      "key": "w_corn_en",
+      "file": "words/w_corn_en.mp3",
+      "text": "corn",
+      "lang": "en-US",
+      "group": "word",
+      "style": "clear"
+    },
+    {
+      "key": "w_cucumber_zh",
+      "file": "words/w_cucumber_zh.mp3",
+      "text": "黄瓜",
+      "lang": "zh-CN",
+      "group": "word",
+      "style": "warm"
+    },
+    {
+      "key": "w_cucumber_en",
+      "file": "words/w_cucumber_en.mp3",
+      "text": "cucumber",
+      "lang": "en-US",
+      "group": "word",
+      "style": "clear"
+    },
+    {
+      "key": "w_eggplant_zh",
+      "file": "words/w_eggplant_zh.mp3",
+      "text": "茄子",
+      "lang": "zh-CN",
+      "group": "word",
+      "style": "warm"
+    },
+    {
+      "key": "w_eggplant_en",
+      "file": "words/w_eggplant_en.mp3",
+      "text": "eggplant",
+      "lang": "en-US",
+      "group": "word",
+      "style": "clear"
+    },
+    {
+      "key": "w_potato_zh",
+      "file": "words/w_potato_zh.mp3",
+      "text": "土豆",
+      "lang": "zh-CN",
+      "group": "word",
+      "style": "warm"
+    },
+    {
+      "key": "w_potato_en",
+      "file": "words/w_potato_en.mp3",
+      "text": "potato",
+      "lang": "en-US",
+      "group": "word",
+      "style": "clear"
+    },
+    {
+      "key": "w_pumpkin_zh",
+      "file": "words/w_pumpkin_zh.mp3",
+      "text": "南瓜",
+      "lang": "zh-CN",
+      "group": "word",
+      "style": "warm"
+    },
+    {
+      "key": "w_pumpkin_en",
+      "file": "words/w_pumpkin_en.mp3",
+      "text": "pumpkin",
+      "lang": "en-US",
+      "group": "word",
+      "style": "clear"
+    },
+    {
+      "key": "w_bread_zh",
+      "file": "words/w_bread_zh.mp3",
+      "text": "面包",
+      "lang": "zh-CN",
+      "group": "word",
+      "style": "warm"
+    },
+    {
+      "key": "w_bread_en",
+      "file": "words/w_bread_en.mp3",
+      "text": "bread",
+      "lang": "en-US",
+      "group": "word",
+      "style": "clear"
+    },
+    {
+      "key": "w_egg_zh",
+      "file": "words/w_egg_zh.mp3",
+      "text": "鸡蛋",
+      "lang": "zh-CN",
+      "group": "word",
+      "style": "warm"
+    },
+    {
+      "key": "w_egg_en",
+      "file": "words/w_egg_en.mp3",
+      "text": "egg",
+      "lang": "en-US",
+      "group": "word",
+      "style": "clear"
+    },
+    {
+      "key": "w_rice_zh",
+      "file": "words/w_rice_zh.mp3",
+      "text": "米饭",
+      "lang": "zh-CN",
+      "group": "word",
+      "style": "warm"
+    },
+    {
+      "key": "w_rice_en",
+      "file": "words/w_rice_en.mp3",
+      "text": "rice",
+      "lang": "en-US",
+      "group": "word",
+      "style": "clear"
+    },
+    {
+      "key": "w_noodles_zh",
+      "file": "words/w_noodles_zh.mp3",
+      "text": "面条",
+      "lang": "zh-CN",
+      "group": "word",
+      "style": "warm"
+    },
+    {
+      "key": "w_noodles_en",
+      "file": "words/w_noodles_en.mp3",
+      "text": "noodles",
+      "lang": "en-US",
+      "group": "word",
+      "style": "clear"
+    },
+    {
+      "key": "w_dumpling_zh",
+      "file": "words/w_dumpling_zh.mp3",
+      "text": "饺子",
+      "lang": "zh-CN",
+      "group": "word",
+      "style": "warm"
+    },
+    {
+      "key": "w_dumpling_en",
+      "file": "words/w_dumpling_en.mp3",
+      "text": "dumpling",
+      "lang": "en-US",
+      "group": "word",
+      "style": "clear"
+    },
+    {
+      "key": "w_pizza_zh",
+      "file": "words/w_pizza_zh.mp3",
+      "text": "披萨",
+      "lang": "zh-CN",
+      "group": "word",
+      "style": "warm"
+    },
+    {
+      "key": "w_pizza_en",
+      "file": "words/w_pizza_en.mp3",
+      "text": "pizza",
+      "lang": "en-US",
+      "group": "word",
+      "style": "clear"
+    },
+    {
+      "key": "w_hamburger_zh",
+      "file": "words/w_hamburger_zh.mp3",
+      "text": "汉堡",
+      "lang": "zh-CN",
+      "group": "word",
+      "style": "warm"
+    },
+    {
+      "key": "w_hamburger_en",
+      "file": "words/w_hamburger_en.mp3",
+      "text": "hamburger",
+      "lang": "en-US",
+      "group": "word",
+      "style": "clear"
+    },
+    {
+      "key": "w_milk_zh",
+      "file": "words/w_milk_zh.mp3",
+      "text": "牛奶",
+      "lang": "zh-CN",
+      "group": "word",
+      "style": "warm"
+    },
+    {
+      "key": "w_milk_en",
+      "file": "words/w_milk_en.mp3",
+      "text": "milk",
+      "lang": "en-US",
+      "group": "word",
+      "style": "clear"
+    },
+    {
+      "key": "w_cookie_zh",
+      "file": "words/w_cookie_zh.mp3",
+      "text": "饼干",
+      "lang": "zh-CN",
+      "group": "word",
+      "style": "warm"
+    },
+    {
+      "key": "w_cookie_en",
+      "file": "words/w_cookie_en.mp3",
+      "text": "cookie",
+      "lang": "en-US",
+      "group": "word",
+      "style": "clear"
+    },
+    {
+      "key": "w_cake_zh",
+      "file": "words/w_cake_zh.mp3",
+      "text": "蛋糕",
+      "lang": "zh-CN",
+      "group": "word",
+      "style": "warm"
+    },
+    {
+      "key": "w_cake_en",
+      "file": "words/w_cake_en.mp3",
+      "text": "cake",
+      "lang": "en-US",
+      "group": "word",
+      "style": "clear"
+    },
+    {
+      "key": "w_apple_en_pl",
+      "file": "words/w_apple_en_pl.mp3",
+      "text": "apples",
+      "lang": "en-US",
+      "group": "plural",
+      "style": "clear"
+    },
+    {
+      "key": "w_banana_en_pl",
+      "file": "words/w_banana_en_pl.mp3",
+      "text": "bananas",
+      "lang": "en-US",
+      "group": "plural",
+      "style": "clear"
+    },
+    {
+      "key": "w_grape_en_pl",
+      "file": "words/w_grape_en_pl.mp3",
+      "text": "grapes",
+      "lang": "en-US",
+      "group": "plural",
+      "style": "clear"
+    },
+    {
+      "key": "w_watermelon_en_pl",
+      "file": "words/w_watermelon_en_pl.mp3",
+      "text": "watermelons",
+      "lang": "en-US",
+      "group": "plural",
+      "style": "clear"
+    },
+    {
+      "key": "w_strawberry_en_pl",
+      "file": "words/w_strawberry_en_pl.mp3",
+      "text": "strawberries",
+      "lang": "en-US",
+      "group": "plural",
+      "style": "clear"
+    },
+    {
+      "key": "w_orange_en_pl",
+      "file": "words/w_orange_en_pl.mp3",
+      "text": "oranges",
+      "lang": "en-US",
+      "group": "plural",
+      "style": "clear"
+    },
+    {
+      "key": "w_peach_en_pl",
+      "file": "words/w_peach_en_pl.mp3",
+      "text": "peaches",
+      "lang": "en-US",
+      "group": "plural",
+      "style": "clear"
+    },
+    {
+      "key": "w_pear_en_pl",
+      "file": "words/w_pear_en_pl.mp3",
+      "text": "pears",
+      "lang": "en-US",
+      "group": "plural",
+      "style": "clear"
+    },
+    {
+      "key": "w_pineapple_en_pl",
+      "file": "words/w_pineapple_en_pl.mp3",
+      "text": "pineapples",
+      "lang": "en-US",
+      "group": "plural",
+      "style": "clear"
+    },
+    {
+      "key": "w_cherry_en_pl",
+      "file": "words/w_cherry_en_pl.mp3",
+      "text": "cherries",
+      "lang": "en-US",
+      "group": "plural",
+      "style": "clear"
+    },
+    {
+      "key": "w_carrot_en_pl",
+      "file": "words/w_carrot_en_pl.mp3",
+      "text": "carrots",
+      "lang": "en-US",
+      "group": "plural",
+      "style": "clear"
+    },
+    {
+      "key": "w_broccoli_en_pl",
+      "file": "words/w_broccoli_en.mp3",
+      "text": "broccoli",
+      "lang": "en-US",
+      "group": "plural",
+      "style": "clear",
+      "reuse": true,
+      "note": "不变词，复用单数文件"
+    },
+    {
+      "key": "w_tomato_en_pl",
+      "file": "words/w_tomato_en_pl.mp3",
+      "text": "tomatoes",
+      "lang": "en-US",
+      "group": "plural",
+      "style": "clear"
+    },
+    {
+      "key": "w_corn_en_pl",
+      "file": "words/w_corn_en.mp3",
+      "text": "corn",
+      "lang": "en-US",
+      "group": "plural",
+      "style": "clear",
+      "reuse": true,
+      "note": "不变词，复用单数文件"
+    },
+    {
+      "key": "w_cucumber_en_pl",
+      "file": "words/w_cucumber_en_pl.mp3",
+      "text": "cucumbers",
+      "lang": "en-US",
+      "group": "plural",
+      "style": "clear"
+    },
+    {
+      "key": "w_eggplant_en_pl",
+      "file": "words/w_eggplant_en_pl.mp3",
+      "text": "eggplants",
+      "lang": "en-US",
+      "group": "plural",
+      "style": "clear"
+    },
+    {
+      "key": "w_potato_en_pl",
+      "file": "words/w_potato_en_pl.mp3",
+      "text": "potatoes",
+      "lang": "en-US",
+      "group": "plural",
+      "style": "clear"
+    },
+    {
+      "key": "w_pumpkin_en_pl",
+      "file": "words/w_pumpkin_en_pl.mp3",
+      "text": "pumpkins",
+      "lang": "en-US",
+      "group": "plural",
+      "style": "clear"
+    },
+    {
+      "key": "w_bread_en_pl",
+      "file": "words/w_bread_en.mp3",
+      "text": "bread",
+      "lang": "en-US",
+      "group": "plural",
+      "style": "clear",
+      "reuse": true,
+      "note": "不变词，复用单数文件"
+    },
+    {
+      "key": "w_egg_en_pl",
+      "file": "words/w_egg_en_pl.mp3",
+      "text": "eggs",
+      "lang": "en-US",
+      "group": "plural",
+      "style": "clear"
+    },
+    {
+      "key": "w_rice_en_pl",
+      "file": "words/w_rice_en.mp3",
+      "text": "rice",
+      "lang": "en-US",
+      "group": "plural",
+      "style": "clear",
+      "reuse": true,
+      "note": "不变词，复用单数文件"
+    },
+    {
+      "key": "w_noodles_en_pl",
+      "file": "words/w_noodles_en.mp3",
+      "text": "noodles",
+      "lang": "en-US",
+      "group": "plural",
+      "style": "clear",
+      "reuse": true,
+      "note": "不变词，复用单数文件"
+    },
+    {
+      "key": "w_dumpling_en_pl",
+      "file": "words/w_dumpling_en_pl.mp3",
+      "text": "dumplings",
+      "lang": "en-US",
+      "group": "plural",
+      "style": "clear"
+    },
+    {
+      "key": "w_pizza_en_pl",
+      "file": "words/w_pizza_en_pl.mp3",
+      "text": "pizzas",
+      "lang": "en-US",
+      "group": "plural",
+      "style": "clear"
+    },
+    {
+      "key": "w_hamburger_en_pl",
+      "file": "words/w_hamburger_en_pl.mp3",
+      "text": "hamburgers",
+      "lang": "en-US",
+      "group": "plural",
+      "style": "clear"
+    },
+    {
+      "key": "w_milk_en_pl",
+      "file": "words/w_milk_en.mp3",
+      "text": "milk",
+      "lang": "en-US",
+      "group": "plural",
+      "style": "clear",
+      "reuse": true,
+      "note": "不变词，复用单数文件"
+    },
+    {
+      "key": "w_cookie_en_pl",
+      "file": "words/w_cookie_en_pl.mp3",
+      "text": "cookies",
+      "lang": "en-US",
+      "group": "plural",
+      "style": "clear"
+    },
+    {
+      "key": "w_cake_en_pl",
+      "file": "words/w_cake_en_pl.mp3",
+      "text": "cakes",
+      "lang": "en-US",
+      "group": "plural",
+      "style": "clear"
+    },
+    {
+      "key": "s_dui_la",
+      "file": "phrases/s_dui_la.mp3",
+      "text": "对啦！",
+      "lang": "zh-CN",
+      "group": "phrase",
+      "style": "cheerful"
+    },
+    {
+      "key": "s_da_dui_la",
+      "file": "phrases/s_da_dui_la.mp3",
+      "text": "答对啦！",
+      "lang": "zh-CN",
+      "group": "phrase",
+      "style": "cheerful"
+    },
+    {
+      "key": "s_zai_zhao",
+      "file": "phrases/s_zai_zhao.mp3",
+      "text": "再找找看",
+      "lang": "zh-CN",
+      "group": "phrase",
+      "style": "gentle"
+    },
+    {
+      "key": "s_zai_shu",
+      "file": "phrases/s_zai_shu.mp3",
+      "text": "再数一数吧",
+      "lang": "zh-CN",
+      "group": "phrase",
+      "style": "gentle"
+    },
+    {
+      "key": "s_mei_guanxi",
+      "file": "phrases/s_mei_guanxi.mp3",
+      "text": "没关系，再听一遍",
+      "lang": "zh-CN",
+      "group": "phrase",
+      "style": "gentle"
+    },
+    {
+      "key": "s_gai_ni_la",
+      "file": "phrases/s_gai_ni_la.mp3",
+      "text": "该你啦",
+      "lang": "zh-CN",
+      "group": "phrase",
+      "style": "cheerful"
+    },
+    {
+      "key": "s_quanbu",
+      "file": "phrases/s_quanbu.mp3",
+      "text": "太棒了，全部找到啦！",
+      "lang": "zh-CN",
+      "group": "phrase",
+      "style": "celebrate"
+    },
+    {
+      "key": "s_guan",
+      "file": "phrases/s_guan.mp3",
+      "text": "太棒了，你闯过了全部5关！",
+      "lang": "zh-CN",
+      "group": "phrase",
+      "style": "celebrate",
+      "note": "数字读「五」"
+    },
+    {
+      "key": "s_zai_ting",
+      "file": "phrases/s_zai_ting.mp3",
+      "text": "再听一听，这是哪种乐器呀？",
+      "lang": "zh-CN",
+      "group": "phrase",
+      "style": "gentle"
+    },
+    {
+      "key": "s_score_0",
+      "file": "phrases/s_score_0.mp3",
+      "text": "没关系，再来一次吧！",
+      "lang": "zh-CN",
+      "group": "phrase",
+      "style": "gentle",
+      "note": "Q1 定稿：0 题安慰句"
+    },
+    {
+      "key": "s_score_1",
+      "file": "phrases/s_score_1.mp3",
+      "text": "太棒了！你一次答对了1题！",
+      "lang": "zh-CN",
+      "group": "phrase",
+      "style": "celebrate"
+    },
+    {
+      "key": "s_score_2",
+      "file": "phrases/s_score_2.mp3",
+      "text": "太棒了！你一次答对了2题！",
+      "lang": "zh-CN",
+      "group": "phrase",
+      "style": "celebrate"
+    },
+    {
+      "key": "s_score_3",
+      "file": "phrases/s_score_3.mp3",
+      "text": "太棒了！你一次答对了3题！",
+      "lang": "zh-CN",
+      "group": "phrase",
+      "style": "celebrate"
+    },
+    {
+      "key": "s_score_4",
+      "file": "phrases/s_score_4.mp3",
+      "text": "太棒了！你一次答对了4题！",
+      "lang": "zh-CN",
+      "group": "phrase",
+      "style": "celebrate"
+    },
+    {
+      "key": "s_score_5",
+      "file": "phrases/s_score_5.mp3",
+      "text": "太棒了！你一次答对了5题！",
+      "lang": "zh-CN",
+      "group": "phrase",
+      "style": "celebrate"
+    },
+    {
+      "key": "s_score_6",
+      "file": "phrases/s_score_6.mp3",
+      "text": "太棒了！你一次答对了6题！",
+      "lang": "zh-CN",
+      "group": "phrase",
+      "style": "celebrate"
+    },
+    {
+      "key": "q_quiz_apple",
+      "file": "prompts/q_quiz_apple.mp3",
+      "text": "找一找，苹果在哪里呀？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_quiz_banana",
+      "file": "prompts/q_quiz_banana.mp3",
+      "text": "找一找，香蕉在哪里呀？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_quiz_grape",
+      "file": "prompts/q_quiz_grape.mp3",
+      "text": "找一找，葡萄在哪里呀？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_quiz_watermelon",
+      "file": "prompts/q_quiz_watermelon.mp3",
+      "text": "找一找，西瓜在哪里呀？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_quiz_strawberry",
+      "file": "prompts/q_quiz_strawberry.mp3",
+      "text": "找一找，草莓在哪里呀？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_quiz_orange",
+      "file": "prompts/q_quiz_orange.mp3",
+      "text": "找一找，橙子在哪里呀？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_quiz_peach",
+      "file": "prompts/q_quiz_peach.mp3",
+      "text": "找一找，桃子在哪里呀？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_quiz_pear",
+      "file": "prompts/q_quiz_pear.mp3",
+      "text": "找一找，梨在哪里呀？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_quiz_pineapple",
+      "file": "prompts/q_quiz_pineapple.mp3",
+      "text": "找一找，菠萝在哪里呀？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_quiz_cherry",
+      "file": "prompts/q_quiz_cherry.mp3",
+      "text": "找一找，樱桃在哪里呀？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_quiz_carrot",
+      "file": "prompts/q_quiz_carrot.mp3",
+      "text": "找一找，胡萝卜在哪里呀？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_quiz_broccoli",
+      "file": "prompts/q_quiz_broccoli.mp3",
+      "text": "找一找，西兰花在哪里呀？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_quiz_tomato",
+      "file": "prompts/q_quiz_tomato.mp3",
+      "text": "找一找，西红柿在哪里呀？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_quiz_corn",
+      "file": "prompts/q_quiz_corn.mp3",
+      "text": "找一找，玉米在哪里呀？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_quiz_cucumber",
+      "file": "prompts/q_quiz_cucumber.mp3",
+      "text": "找一找，黄瓜在哪里呀？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_quiz_eggplant",
+      "file": "prompts/q_quiz_eggplant.mp3",
+      "text": "找一找，茄子在哪里呀？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_quiz_potato",
+      "file": "prompts/q_quiz_potato.mp3",
+      "text": "找一找，土豆在哪里呀？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_quiz_pumpkin",
+      "file": "prompts/q_quiz_pumpkin.mp3",
+      "text": "找一找，南瓜在哪里呀？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_quiz_bread",
+      "file": "prompts/q_quiz_bread.mp3",
+      "text": "找一找，面包在哪里呀？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_quiz_egg",
+      "file": "prompts/q_quiz_egg.mp3",
+      "text": "找一找，鸡蛋在哪里呀？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_quiz_rice",
+      "file": "prompts/q_quiz_rice.mp3",
+      "text": "找一找，米饭在哪里呀？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_quiz_noodles",
+      "file": "prompts/q_quiz_noodles.mp3",
+      "text": "找一找，面条在哪里呀？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_quiz_dumpling",
+      "file": "prompts/q_quiz_dumpling.mp3",
+      "text": "找一找，饺子在哪里呀？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_quiz_pizza",
+      "file": "prompts/q_quiz_pizza.mp3",
+      "text": "找一找，披萨在哪里呀？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_quiz_hamburger",
+      "file": "prompts/q_quiz_hamburger.mp3",
+      "text": "找一找，汉堡在哪里呀？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_quiz_milk",
+      "file": "prompts/q_quiz_milk.mp3",
+      "text": "找一找，牛奶在哪里呀？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_quiz_cookie",
+      "file": "prompts/q_quiz_cookie.mp3",
+      "text": "找一找，饼干在哪里呀？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_quiz_cake",
+      "file": "prompts/q_quiz_cake.mp3",
+      "text": "找一找，蛋糕在哪里呀？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_shadow_apple",
+      "file": "prompts/q_shadow_apple.mp3",
+      "text": "苹果的影子是哪一个？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_shadow_banana",
+      "file": "prompts/q_shadow_banana.mp3",
+      "text": "香蕉的影子是哪一个？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_shadow_grape",
+      "file": "prompts/q_shadow_grape.mp3",
+      "text": "葡萄的影子是哪一个？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_shadow_watermelon",
+      "file": "prompts/q_shadow_watermelon.mp3",
+      "text": "西瓜的影子是哪一个？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_shadow_strawberry",
+      "file": "prompts/q_shadow_strawberry.mp3",
+      "text": "草莓的影子是哪一个？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_shadow_orange",
+      "file": "prompts/q_shadow_orange.mp3",
+      "text": "橙子的影子是哪一个？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_shadow_peach",
+      "file": "prompts/q_shadow_peach.mp3",
+      "text": "桃子的影子是哪一个？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_shadow_pear",
+      "file": "prompts/q_shadow_pear.mp3",
+      "text": "梨的影子是哪一个？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_shadow_pineapple",
+      "file": "prompts/q_shadow_pineapple.mp3",
+      "text": "菠萝的影子是哪一个？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_shadow_cherry",
+      "file": "prompts/q_shadow_cherry.mp3",
+      "text": "樱桃的影子是哪一个？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_shadow_carrot",
+      "file": "prompts/q_shadow_carrot.mp3",
+      "text": "胡萝卜的影子是哪一个？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_shadow_broccoli",
+      "file": "prompts/q_shadow_broccoli.mp3",
+      "text": "西兰花的影子是哪一个？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_shadow_tomato",
+      "file": "prompts/q_shadow_tomato.mp3",
+      "text": "西红柿的影子是哪一个？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_shadow_corn",
+      "file": "prompts/q_shadow_corn.mp3",
+      "text": "玉米的影子是哪一个？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_shadow_cucumber",
+      "file": "prompts/q_shadow_cucumber.mp3",
+      "text": "黄瓜的影子是哪一个？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_shadow_eggplant",
+      "file": "prompts/q_shadow_eggplant.mp3",
+      "text": "茄子的影子是哪一个？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_shadow_potato",
+      "file": "prompts/q_shadow_potato.mp3",
+      "text": "土豆的影子是哪一个？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_shadow_pumpkin",
+      "file": "prompts/q_shadow_pumpkin.mp3",
+      "text": "南瓜的影子是哪一个？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_shadow_bread",
+      "file": "prompts/q_shadow_bread.mp3",
+      "text": "面包的影子是哪一个？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_shadow_egg",
+      "file": "prompts/q_shadow_egg.mp3",
+      "text": "鸡蛋的影子是哪一个？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_shadow_rice",
+      "file": "prompts/q_shadow_rice.mp3",
+      "text": "米饭的影子是哪一个？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_shadow_noodles",
+      "file": "prompts/q_shadow_noodles.mp3",
+      "text": "面条的影子是哪一个？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_shadow_dumpling",
+      "file": "prompts/q_shadow_dumpling.mp3",
+      "text": "饺子的影子是哪一个？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_shadow_pizza",
+      "file": "prompts/q_shadow_pizza.mp3",
+      "text": "披萨的影子是哪一个？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_shadow_hamburger",
+      "file": "prompts/q_shadow_hamburger.mp3",
+      "text": "汉堡的影子是哪一个？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_shadow_milk",
+      "file": "prompts/q_shadow_milk.mp3",
+      "text": "牛奶的影子是哪一个？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_shadow_cookie",
+      "file": "prompts/q_shadow_cookie.mp3",
+      "text": "饼干的影子是哪一个？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_shadow_cake",
+      "file": "prompts/q_shadow_cake.mp3",
+      "text": "蛋糕的影子是哪一个？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_count_apple",
+      "file": "prompts/q_count_apple.mp3",
+      "text": "数一数，有几个苹果？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_count_banana",
+      "file": "prompts/q_count_banana.mp3",
+      "text": "数一数，有几个香蕉？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_count_grape",
+      "file": "prompts/q_count_grape.mp3",
+      "text": "数一数，有几个葡萄？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_count_watermelon",
+      "file": "prompts/q_count_watermelon.mp3",
+      "text": "数一数，有几个西瓜？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_count_strawberry",
+      "file": "prompts/q_count_strawberry.mp3",
+      "text": "数一数，有几个草莓？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_count_orange",
+      "file": "prompts/q_count_orange.mp3",
+      "text": "数一数，有几个橙子？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_count_peach",
+      "file": "prompts/q_count_peach.mp3",
+      "text": "数一数，有几个桃子？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_count_pear",
+      "file": "prompts/q_count_pear.mp3",
+      "text": "数一数，有几个梨？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_count_pineapple",
+      "file": "prompts/q_count_pineapple.mp3",
+      "text": "数一数，有几个菠萝？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_count_cherry",
+      "file": "prompts/q_count_cherry.mp3",
+      "text": "数一数，有几个樱桃？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_count_carrot",
+      "file": "prompts/q_count_carrot.mp3",
+      "text": "数一数，有几个胡萝卜？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_count_broccoli",
+      "file": "prompts/q_count_broccoli.mp3",
+      "text": "数一数，有几个西兰花？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_count_tomato",
+      "file": "prompts/q_count_tomato.mp3",
+      "text": "数一数，有几个西红柿？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_count_corn",
+      "file": "prompts/q_count_corn.mp3",
+      "text": "数一数，有几个玉米？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_count_cucumber",
+      "file": "prompts/q_count_cucumber.mp3",
+      "text": "数一数，有几个黄瓜？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_count_eggplant",
+      "file": "prompts/q_count_eggplant.mp3",
+      "text": "数一数，有几个茄子？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_count_potato",
+      "file": "prompts/q_count_potato.mp3",
+      "text": "数一数，有几个土豆？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_count_pumpkin",
+      "file": "prompts/q_count_pumpkin.mp3",
+      "text": "数一数，有几个南瓜？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_count_bread",
+      "file": "prompts/q_count_bread.mp3",
+      "text": "数一数，有几个面包？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_count_egg",
+      "file": "prompts/q_count_egg.mp3",
+      "text": "数一数，有几个鸡蛋？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_count_dumpling",
+      "file": "prompts/q_count_dumpling.mp3",
+      "text": "数一数，有几个饺子？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_count_pizza",
+      "file": "prompts/q_count_pizza.mp3",
+      "text": "数一数，有几个披萨？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_count_hamburger",
+      "file": "prompts/q_count_hamburger.mp3",
+      "text": "数一数，有几个汉堡？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_count_cookie",
+      "file": "prompts/q_count_cookie.mp3",
+      "text": "数一数，有几个饼干？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "q_count_cake",
+      "file": "prompts/q_count_cake.mp3",
+      "text": "数一数，有几个蛋糕？",
+      "lang": "zh-CN",
+      "group": "prompt",
+      "style": "question"
+    },
+    {
+      "key": "ok_shadow_apple",
+      "file": "answers/ok_shadow_apple.mp3",
+      "text": "对啦！这是苹果",
+      "lang": "zh-CN",
+      "group": "answer",
+      "style": "cheerful"
+    },
+    {
+      "key": "ok_shadow_banana",
+      "file": "answers/ok_shadow_banana.mp3",
+      "text": "对啦！这是香蕉",
+      "lang": "zh-CN",
+      "group": "answer",
+      "style": "cheerful"
+    },
+    {
+      "key": "ok_shadow_grape",
+      "file": "answers/ok_shadow_grape.mp3",
+      "text": "对啦！这是葡萄",
+      "lang": "zh-CN",
+      "group": "answer",
+      "style": "cheerful"
+    },
+    {
+      "key": "ok_shadow_watermelon",
+      "file": "answers/ok_shadow_watermelon.mp3",
+      "text": "对啦！这是西瓜",
+      "lang": "zh-CN",
+      "group": "answer",
+      "style": "cheerful"
+    },
+    {
+      "key": "ok_shadow_strawberry",
+      "file": "answers/ok_shadow_strawberry.mp3",
+      "text": "对啦！这是草莓",
+      "lang": "zh-CN",
+      "group": "answer",
+      "style": "cheerful"
+    },
+    {
+      "key": "ok_shadow_orange",
+      "file": "answers/ok_shadow_orange.mp3",
+      "text": "对啦！这是橙子",
+      "lang": "zh-CN",
+      "group": "answer",
+      "style": "cheerful"
+    },
+    {
+      "key": "ok_shadow_peach",
+      "file": "answers/ok_shadow_peach.mp3",
+      "text": "对啦！这是桃子",
+      "lang": "zh-CN",
+      "group": "answer",
+      "style": "cheerful"
+    },
+    {
+      "key": "ok_shadow_pear",
+      "file": "answers/ok_shadow_pear.mp3",
+      "text": "对啦！这是梨",
+      "lang": "zh-CN",
+      "group": "answer",
+      "style": "cheerful"
+    },
+    {
+      "key": "ok_shadow_pineapple",
+      "file": "answers/ok_shadow_pineapple.mp3",
+      "text": "对啦！这是菠萝",
+      "lang": "zh-CN",
+      "group": "answer",
+      "style": "cheerful"
+    },
+    {
+      "key": "ok_shadow_cherry",
+      "file": "answers/ok_shadow_cherry.mp3",
+      "text": "对啦！这是樱桃",
+      "lang": "zh-CN",
+      "group": "answer",
+      "style": "cheerful"
+    },
+    {
+      "key": "ok_shadow_carrot",
+      "file": "answers/ok_shadow_carrot.mp3",
+      "text": "对啦！这是胡萝卜",
+      "lang": "zh-CN",
+      "group": "answer",
+      "style": "cheerful"
+    },
+    {
+      "key": "ok_shadow_broccoli",
+      "file": "answers/ok_shadow_broccoli.mp3",
+      "text": "对啦！这是西兰花",
+      "lang": "zh-CN",
+      "group": "answer",
+      "style": "cheerful"
+    },
+    {
+      "key": "ok_shadow_tomato",
+      "file": "answers/ok_shadow_tomato.mp3",
+      "text": "对啦！这是西红柿",
+      "lang": "zh-CN",
+      "group": "answer",
+      "style": "cheerful"
+    },
+    {
+      "key": "ok_shadow_corn",
+      "file": "answers/ok_shadow_corn.mp3",
+      "text": "对啦！这是玉米",
+      "lang": "zh-CN",
+      "group": "answer",
+      "style": "cheerful"
+    },
+    {
+      "key": "ok_shadow_cucumber",
+      "file": "answers/ok_shadow_cucumber.mp3",
+      "text": "对啦！这是黄瓜",
+      "lang": "zh-CN",
+      "group": "answer",
+      "style": "cheerful"
+    },
+    {
+      "key": "ok_shadow_eggplant",
+      "file": "answers/ok_shadow_eggplant.mp3",
+      "text": "对啦！这是茄子",
+      "lang": "zh-CN",
+      "group": "answer",
+      "style": "cheerful"
+    },
+    {
+      "key": "ok_shadow_potato",
+      "file": "answers/ok_shadow_potato.mp3",
+      "text": "对啦！这是土豆",
+      "lang": "zh-CN",
+      "group": "answer",
+      "style": "cheerful"
+    },
+    {
+      "key": "ok_shadow_pumpkin",
+      "file": "answers/ok_shadow_pumpkin.mp3",
+      "text": "对啦！这是南瓜",
+      "lang": "zh-CN",
+      "group": "answer",
+      "style": "cheerful"
+    },
+    {
+      "key": "ok_shadow_bread",
+      "file": "answers/ok_shadow_bread.mp3",
+      "text": "对啦！这是面包",
+      "lang": "zh-CN",
+      "group": "answer",
+      "style": "cheerful"
+    },
+    {
+      "key": "ok_shadow_egg",
+      "file": "answers/ok_shadow_egg.mp3",
+      "text": "对啦！这是鸡蛋",
+      "lang": "zh-CN",
+      "group": "answer",
+      "style": "cheerful"
+    },
+    {
+      "key": "ok_shadow_rice",
+      "file": "answers/ok_shadow_rice.mp3",
+      "text": "对啦！这是米饭",
+      "lang": "zh-CN",
+      "group": "answer",
+      "style": "cheerful"
+    },
+    {
+      "key": "ok_shadow_noodles",
+      "file": "answers/ok_shadow_noodles.mp3",
+      "text": "对啦！这是面条",
+      "lang": "zh-CN",
+      "group": "answer",
+      "style": "cheerful"
+    },
+    {
+      "key": "ok_shadow_dumpling",
+      "file": "answers/ok_shadow_dumpling.mp3",
+      "text": "对啦！这是饺子",
+      "lang": "zh-CN",
+      "group": "answer",
+      "style": "cheerful"
+    },
+    {
+      "key": "ok_shadow_pizza",
+      "file": "answers/ok_shadow_pizza.mp3",
+      "text": "对啦！这是披萨",
+      "lang": "zh-CN",
+      "group": "answer",
+      "style": "cheerful"
+    },
+    {
+      "key": "ok_shadow_hamburger",
+      "file": "answers/ok_shadow_hamburger.mp3",
+      "text": "对啦！这是汉堡",
+      "lang": "zh-CN",
+      "group": "answer",
+      "style": "cheerful"
+    },
+    {
+      "key": "ok_shadow_milk",
+      "file": "answers/ok_shadow_milk.mp3",
+      "text": "对啦！这是牛奶",
+      "lang": "zh-CN",
+      "group": "answer",
+      "style": "cheerful"
+    },
+    {
+      "key": "ok_shadow_cookie",
+      "file": "answers/ok_shadow_cookie.mp3",
+      "text": "对啦！这是饼干",
+      "lang": "zh-CN",
+      "group": "answer",
+      "style": "cheerful"
+    },
+    {
+      "key": "ok_shadow_cake",
+      "file": "answers/ok_shadow_cake.mp3",
+      "text": "对啦！这是蛋糕",
+      "lang": "zh-CN",
+      "group": "answer",
+      "style": "cheerful"
+    },
+    {
+      "key": "ok_timbre_musicbox",
+      "file": "answers/ok_timbre_musicbox.mp3",
+      "text": "对啦！这是八音盒",
+      "lang": "zh-CN",
+      "group": "answer",
+      "style": "cheerful"
+    },
+    {
+      "key": "ok_timbre_piano",
+      "file": "answers/ok_timbre_piano.mp3",
+      "text": "对啦！这是小钢琴",
+      "lang": "zh-CN",
+      "group": "answer",
+      "style": "cheerful"
+    },
+    {
+      "key": "ok_timbre_xylophone",
+      "file": "answers/ok_timbre_xylophone.mp3",
+      "text": "对啦！这是木琴",
+      "lang": "zh-CN",
+      "group": "answer",
+      "style": "cheerful"
+    },
+    {
+      "key": "n_zh_1",
+      "file": "nums/n_zh_1.mp3",
+      "text": "一个",
+      "lang": "zh-CN",
+      "group": "num",
+      "style": "clear",
+      "note": "数量词，数字 一 + 个"
+    },
+    {
+      "key": "n_en_1",
+      "file": "nums/n_en_1.mp3",
+      "text": "one",
+      "lang": "en-US",
+      "group": "num",
+      "style": "clear"
+    },
+    {
+      "key": "n_zh_2",
+      "file": "nums/n_zh_2.mp3",
+      "text": "两个",
+      "lang": "zh-CN",
+      "group": "num",
+      "style": "clear",
+      "note": "数量词，数字 两 + 个"
+    },
+    {
+      "key": "n_en_2",
+      "file": "nums/n_en_2.mp3",
+      "text": "two",
+      "lang": "en-US",
+      "group": "num",
+      "style": "clear"
+    },
+    {
+      "key": "n_zh_3",
+      "file": "nums/n_zh_3.mp3",
+      "text": "三个",
+      "lang": "zh-CN",
+      "group": "num",
+      "style": "clear",
+      "note": "数量词，数字 三 + 个"
+    },
+    {
+      "key": "n_en_3",
+      "file": "nums/n_en_3.mp3",
+      "text": "three",
+      "lang": "en-US",
+      "group": "num",
+      "style": "clear"
+    },
+    {
+      "key": "n_zh_4",
+      "file": "nums/n_zh_4.mp3",
+      "text": "四个",
+      "lang": "zh-CN",
+      "group": "num",
+      "style": "clear",
+      "note": "数量词，数字 四 + 个"
+    },
+    {
+      "key": "n_en_4",
+      "file": "nums/n_en_4.mp3",
+      "text": "four",
+      "lang": "en-US",
+      "group": "num",
+      "style": "clear"
+    },
+    {
+      "key": "n_zh_5",
+      "file": "nums/n_zh_5.mp3",
+      "text": "五个",
+      "lang": "zh-CN",
+      "group": "num",
+      "style": "clear",
+      "note": "数量词，数字 五 + 个"
+    },
+    {
+      "key": "n_en_5",
+      "file": "nums/n_en_5.mp3",
+      "text": "five",
+      "lang": "en-US",
+      "group": "num",
+      "style": "clear"
+    },
+    {
+      "key": "n_zh_6",
+      "file": "nums/n_zh_6.mp3",
+      "text": "六个",
+      "lang": "zh-CN",
+      "group": "num",
+      "style": "clear",
+      "note": "数量词，数字 六 + 个"
+    },
+    {
+      "key": "n_en_6",
+      "file": "nums/n_en_6.mp3",
+      "text": "six",
+      "lang": "en-US",
+      "group": "num",
+      "style": "clear"
+    },
+    {
+      "key": "n_zh_7",
+      "file": "nums/n_zh_7.mp3",
+      "text": "七个",
+      "lang": "zh-CN",
+      "group": "num",
+      "style": "clear",
+      "note": "数量词，数字 七 + 个"
+    },
+    {
+      "key": "n_en_7",
+      "file": "nums/n_en_7.mp3",
+      "text": "seven",
+      "lang": "en-US",
+      "group": "num",
+      "style": "clear"
+    },
+    {
+      "key": "n_zh_8",
+      "file": "nums/n_zh_8.mp3",
+      "text": "八个",
+      "lang": "zh-CN",
+      "group": "num",
+      "style": "clear",
+      "note": "数量词，数字 八 + 个"
+    },
+    {
+      "key": "n_en_8",
+      "file": "nums/n_en_8.mp3",
+      "text": "eight",
+      "lang": "en-US",
+      "group": "num",
+      "style": "clear"
+    },
+    {
+      "key": "n_zh_9",
+      "file": "nums/n_zh_9.mp3",
+      "text": "九个",
+      "lang": "zh-CN",
+      "group": "num",
+      "style": "clear",
+      "note": "数量词，数字 九 + 个"
+    },
+    {
+      "key": "n_en_9",
+      "file": "nums/n_en_9.mp3",
+      "text": "nine",
+      "lang": "en-US",
+      "group": "num",
+      "style": "clear"
+    },
+    {
+      "key": "n_zh_10",
+      "file": "nums/n_zh_10.mp3",
+      "text": "十个",
+      "lang": "zh-CN",
+      "group": "num",
+      "style": "clear",
+      "note": "数量词，数字 十 + 个"
+    },
+    {
+      "key": "n_en_10",
+      "file": "nums/n_en_10.mp3",
+      "text": "ten",
+      "lang": "en-US",
+      "group": "num",
+      "style": "clear"
+    }
+  ]
+}

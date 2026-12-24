@@ -41,10 +41,10 @@
 
 ## 语音与声音说明
 
-- **朗读**用的是设备自带的语音合成（Web Speech API，`zh-CN` → `en-US`），不联网、不下载、不产生费用。
+- **朗读**默认用设备自带的语音合成（Web Speech API，`zh-CN` → `en-US`），不联网、不下载、不产生费用。已接入**录音包引擎**：`audio/voice/` 里放好 mp3 就自动优先播录音，某条缺失或加载失败会静默回退系统 TTS；目前录音文件待生成（清单见 `docs/VOICEOVER.md`、映射见 `js/voice-manifest.js`）。
 - Windows 上 **Edge** 的中文自然语音比 Chrome 好听；iPad / iPhone 的 Safari 中文语音也很自然。
 - 如果打开后没有朗读：先确认右上角喇叭不是静音；换 Edge / Safari 试试；部分安卓机或微信内置浏览器没有中文语音，会弹出一次提示（音效和画面仍正常）。
-- 所有音效、乐器声都是 Web Audio 实时合成的，没有任何音频文件。
+- 所有音效、乐器声、三首儿歌都是 Web Audio 实时合成的；只有人声朗读将来会换成录音 mp3。
 
 ## 文件结构
 
@@ -52,7 +52,10 @@
 index.html          页面骨架（首页 + 8 个游戏页面的 section）
 css/style.css       全部样式（设计令牌在 :root；v0.2 段落是首页改版 + 五个新游戏）
 js/data.js          数据表：词库 LB.WORDS（28 词）、分类、儿歌 LB.SONGS、色板 LB.PALETTE、首页目录 LB.HOME
-js/audio.js         音频引擎：Web Audio 合成音色（八音盒/小钢琴/木琴）+ 音效 + Web Speech 朗读
+js/audio.js         音频引擎：Web Audio 合成音色（八音盒/小钢琴/木琴）+ 音效 + 录音包优先/系统 TTS 兜底
+js/voice-manifest.js 录音键 → mp3 路径映射（由 tools/gen-voice-manifest.mjs 生成，共 232 键 / 226 文件）
+audio/voice/        录音包目录：manifest.json（台词/风格/音色规格）+ 各子目录待放生成好的 mp3
+tools/gen-voice-manifest.mjs 重新生成录音清单与映射
 js/games.js         五个 P0 小游戏：翻翻乐、找影子、听音模仿、数一数、听音辨乐器（含共用彩带/进度点/完成面板）
 js/app.js           路由、首页（最近在玩 + 领域网格）、识图卡片、找一找、八音盒
 docs/PRD.md         产品需求（v0.2 第 1 包范围与验收见 §14）
@@ -86,4 +89,5 @@ docs/.team/state.md 专家团迭代状态
 - 产品需求：[docs/PRD.md](docs/PRD.md)
 - UI 设计：[docs/UI-DESIGN.md](docs/UI-DESIGN.md)
 - 小游戏候选池（13 个候选 + 同类产品参考）：[docs/GAME-IDEAS.md](docs/GAME-IDEAS.md) · 可视化看板 [docs/game-ideas.html](docs/game-ideas.html)
+- 音色清单与录制脚本（定稿 226 条；Q4=AI 生成、Q5=温柔妈妈声，待 API Key 生成音频）：[docs/VOICEOVER.md](docs/VOICEOVER.md) · 机器可读清单 [audio/voice/manifest.json](audio/voice/manifest.json)
 - 参考截图：[docs/refs/](docs/refs/)（13 张，公开网络截图，仅内部参考）

@@ -14,3 +14,8 @@ searched-images/
 
 # 同类产品参考截图：仅作内部参考、不再分发（仓库为公开仓库，故排除）
 docs/refs/
+
+# 录音原始母版与 TTS 原始输出（不入库，只入库 audio/voice/ 下成品 mp3 与 manifest）
+audio-masters/
+audio/voice/_raw/
+

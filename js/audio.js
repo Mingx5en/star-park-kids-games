@@ -219,6 +219,127 @@
     return list[0];
   }
 
+  /* ------------------------------------------------------------------------
+   * 录音包播放（audio/voice/*.mp3，映射表在 js/voice-manifest.js）
+   * 优先播放录好的 mp3；某条缺失 / 加载失败 → 自动退回系统 TTS 读同一句
+   * ---------------------------------------------------------------------- */
+  var clipSeq = 0;
+  var clipTimer = null;
+  var currentClip = null;
+  var clipMissing = {};   // 已确认缺失/损坏的 key，之后直接走 TTS
+
+  function stopClips() {
+    clipSeq += 1;
+    if (clipTimer) { clearTimeout(clipTimer); clipTimer = null; }
+    if (currentClip) {
+      try {
+        currentClip.onended = null;
+        currentClip.onerror = null;
+        currentClip.pause();
+      } catch (e) {}
+      currentClip = null;
+    }
+  }
+
+  function startClips(parts, opts) {
+    opts = opts || {};
+    stopClips();
+    var my = clipSeq;
+
+    function fallbackFrom(idx) {
+      if (my !== clipSeq || muted) return;
+      stopClips();
+      var rest = [];
+      for (var i = idx; i < parts.length; i++) {
+        rest.push({ text: parts[i].text, lang: parts[i].lang });
+      }
+      if (rest.length) speakTts(rest, opts);
+    }
+
+    function step(i) {
+      if (my !== clipSeq || muted) return;
+      if (i >= parts.length) {
+        if (typeof opts.onend === 'function') opts.onend();
+        return;
+      }
+      var p = parts[i];
+      var map = (window.LB && LB.VOICE_FILES) ? LB.VOICE_FILES : null;
+      var src = (map && p.key) ? map[p.key] : null;
+      if (!src || clipMissing[p.key]) { fallbackFrom(i); return; }
+
+      var a;
+      try { a = new Audio(src); } catch (e) { fallbackFrom(i); return; }
+      a.preload = 'auto';
+      currentClip = a;
+      var settled = false;
+
+      function fail() {
+        if (settled) return;
+        settled = true;
+        if (p.key) clipMissing[p.key] = true;
+        if (currentClip === a) currentClip = null;
+        fallbackFrom(i);
+      }
+
+      a.onerror = fail;
+      a.onended = function () {
+        if (settled || my !== clipSeq) return;
+        settled = true;
+        currentClip = null;
+        var gap = typeof p.gap === 'number' ? p.gap : 150;
+        clipTimer = setTimeout(function () {
+          clipTimer = null;
+          step(i + 1);
+        }, gap);
+      };
+
+      var pr;
+      try { pr = a.play(); } catch (e) { fail(); return; }
+      if (pr && typeof pr.then === 'function') {
+        pr.then(function () {}, function () { fail(); });
+      }
+    }
+
+    step(0);
+  }
+
+  /* 系统 TTS 顺序朗读（录音缺失时的兜底）。items: [{ text, lang: 'zh' | 'en' }] */
+  function speakTts(items, opts) {
+    opts = opts || {};
+    if (muted || !synth) return;
+    seqToken += 1;
+    keep = [];
+    try { synth.cancel(); } catch (e) {}
+    var seq = [];
+    for (var i = 0; i < items.length; i++) {
+      if (items[i] && items[i].text) seq.push(items[i]);
+    }
+    if (!seq.length) return;
+
+    var my = seqToken;
+    // 延迟一点再排队：部分浏览器 cancel 后立刻 speak 会被吞掉
+    setTimeout(function () {
+      if (muted || my !== seqToken) return;
+      for (var n = 0; n < seq.length; n++) {
+        (function (it, isLast) {
+          try {
+            var u = new SpeechSynthesisUtterance(String(it.text));
+            var isEn = it.lang === 'en';
+            u.lang = isEn ? 'en-US' : 'zh-CN';
+            var v = pickVoice(isEn ? 'en' : 'zh');
+            if (v) u.voice = v;
+            u.rate = it.rate || (isEn ? 0.8 : 0.85);
+            u.pitch = it.pitch || 1.08;
+            u.volume = 1;
+            if (isLast && typeof opts.onend === 'function') u.onend = opts.onend;
+            keep.push(u);
+            synth.speak(u);
+          } catch (e) {}
+        })(seq[n], n === seq.length - 1);
+      }
+    }, 40);
+  }
+
   var Speech = {
     supported: function () { return !!synth; },
     hasZh: function () { return !!pickVoice('zh'); },
@@ -226,50 +347,46 @@
     refresh: refreshVoices,
 
     cancel: function () {
+      stopClips();
       seqToken += 1;
       keep = [];
       if (!synth) return;
       try { synth.cancel(); } catch (e) {}
     },
 
-    /* 顺序朗读。items: [{ text, lang: 'zh' | 'en', rate?, pitch? }] */
+    /* 优先播录音：parts = [{ key, text, lang, gap? }]；缺录音自动回退 TTS */
+    say: function (parts, opts) {
+      if (muted) return;
+      Speech.cancel();
+      var list = [];
+      for (var i = 0; i < parts.length; i++) {
+        if (parts[i] && parts[i].text) list.push(parts[i]);
+      }
+      if (!list.length) return;
+      startClips(list, opts);
+    },
+
+    /* 计分游戏通关句（0 题单独安慰句，其余 1–6 题） */
+    scorePart: function (score) {
+      if (!score) return { key: 's_score_0', text: '没关系，再来一次吧！', lang: 'zh' };
+      return {
+        key: 's_score_' + score,
+        text: '太棒了！你一次答对了' + score + '题！',
+        lang: 'zh'
+      };
+    },
+
+    /* 兼容旧调用：纯文本走系统 TTS（录音包未命中时的兜底） */
     speak: function (items, opts) {
-      opts = opts || {};
       if (muted || !synth) return;
       Speech.cancel();
-      var seq = [];
-      for (var i = 0; i < items.length; i++) {
-        if (items[i] && items[i].text) seq.push(items[i]);
-      }
-      if (!seq.length) return;
-
-      var my = seqToken;
-      // 延迟一点再排队：部分浏览器 cancel 后立刻 speak 会被吞掉
-      setTimeout(function () {
-        if (muted || my !== seqToken) return;
-        for (var n = 0; n < seq.length; n++) {
-          (function (it, isLast) {
-            try {
-              var u = new SpeechSynthesisUtterance(String(it.text));
-              var isEn = it.lang === 'en';
-              u.lang = isEn ? 'en-US' : 'zh-CN';
-              var v = pickVoice(isEn ? 'en' : 'zh');
-              if (v) u.voice = v;
-              u.rate = it.rate || (isEn ? 0.8 : 0.85);
-              u.pitch = it.pitch || 1.08;
-              u.volume = 1;
-              if (isLast && typeof opts.onend === 'function') u.onend = opts.onend;
-              keep.push(u);
-              synth.speak(u);
-            } catch (e) {}
-          })(seq[n], n === seq.length - 1);
-        }
-      }, 40);
+      speakTts(items, opts);
     }
   };
 
   function setMuted(v) {
     muted = !!v;
+    stopClips();
     if (muted && synth) {
       Speech.cancel();
       try { synth.pause(); synth.resume(); } catch (e) {}
