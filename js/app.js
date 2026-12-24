@@ -467,7 +467,8 @@
     score: 0,        // 一次答对的题数
     firstTry: true,
     locked: false,   // 答对后锁住，等待进入下一题
-    timers: []
+    timers: [],
+    gen: 0           // 局号：防止上一局的语音 onend 回调串到新一局
   };
 
   function clearQuizTimers() {
@@ -488,6 +489,7 @@
     quiz.score = 0;
     quiz.firstTry = true;
     quiz.locked = false;
+    quiz.gen += 1;
     clearQuizTimers();
     clearSpeaking();
     $('#screen-quiz').classList.remove('has-done');
@@ -609,25 +611,32 @@
 
       Sound.sfx('correct');
       Sound.sfx('sparkle');
-      Sound.Speech.say([
+      var gen = quiz.gen;
+      var nextDone = false;
+      function nextQuestion() {
+        if (nextDone || state.screen !== 'quiz' || quiz.gen !== gen) return;
+        nextDone = true;
+        quiz.index += 1;
+        if (quiz.index >= quiz.list.length) finishQuiz();
+        else renderQuestion();
+      }
+      // 等「答对啦！+ 英文词」说完再进下一题（最多兜底 3.2s），不截断语音
+      var answerStarted = Sound.Speech.say([
         {
           key: quiz.firstTry ? 's_da_dui_la' : 's_dui_la',
           text: quiz.firstTry ? '答对啦！' : '对啦！',
           lang: 'zh', gap: 160
         },
         { key: 'w_' + word.id + '_en', text: word.en, lang: 'en' }
-      ]);
+      ], {
+        onend: function () {
+          if (state.screen !== 'quiz' || quiz.gen !== gen) return;
+          quiz.timers.push(setTimeout(nextQuestion, 150));
+        }
+      });
+      quiz.timers.push(setTimeout(nextQuestion, answerStarted ? 3200 : 1200));
       burstConfetti(btn);
       updateDots();
-
-      quiz.timers.push(setTimeout(function () {
-        quiz.index += 1;
-        if (quiz.index >= quiz.list.length) {
-          finishQuiz();
-        } else {
-          renderQuestion();
-        }
-      }, 1650));
     } else {
       quiz.firstTry = false;
       Sound.sfx('wrong');
@@ -711,6 +720,7 @@
     var held = false;
 
     el.addEventListener('pointerdown', function (e) {
+      if (e.button > 0) return;   // 忽略鼠标右键 / 中键，避免误触发
       e.preventDefault();
       held = true;
       if (el.setPointerCapture) {
@@ -769,16 +779,19 @@
     });
   }
 
-  function stopSong() {
+  /* 只复位界面（自然播完后用：让最后一个音的余音自然衰减完） */
+  function endSongUI() {
     songTimers.forEach(function (t) { clearTimeout(t); });
     songTimers = [];
     clearLit();
-    if (playingSongId) {
-      playingSongId = null;
-      updateSongButton();
-    } else {
-      updateSongButton();
-    }
+    playingSongId = null;
+    updateSongButton();
+  }
+
+  /* 手动停止 / 切歌 / 离开页面：界面复位 + 立刻掐掉已排程的所有音符 */
+  function stopSong() {
+    endSongUI();
+    Sound.stopChannel('song');
   }
 
   function playSong(songId) {
@@ -805,7 +818,7 @@
       var beats = pair[1];
       var when = t;
 
-      Sound.playTone(Sound.noteToFreq(note), { timbre: state.timbre, when: when, gain: 0.24 });
+      Sound.playTone(Sound.noteToFreq(note), { timbre: state.timbre, when: when, gain: 0.24, channel: 'song' });
 
       if (keyEls[note]) {
         var delay = Math.max(0, (when - base) * 1000);
@@ -821,7 +834,7 @@
     updateSongButton();
 
     var totalMs = (t - base) * 1000 + 380;
-    songTimers.push(setTimeout(function () { stopSong(); }, totalMs));
+    songTimers.push(setTimeout(function () { endSongUI(); }, totalMs));
   }
 
   function buildSongs() {
@@ -965,6 +978,8 @@
           c.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
         Sound.unlock();
+        // 正在放儿歌时切换音色：先停掉旧音色的歌，避免两种音色混在一起
+        if (playingSongId) stopSong();
         // 用当前音色试听一个 do
         Sound.playTone(Sound.noteToFreq('C5'), { timbre: state.timbre, gain: 0.24 });
         lightKey('C5', 240);

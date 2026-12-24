@@ -28,6 +28,8 @@
 
   /* ------------------------------ 每个游戏的定时器池 ------------------------------ */
   var timers = {};
+  var active = null;        // 当前在前台的游戏名
+  var session = 0;          // 进入/离开游戏的会话号：防止延迟的语音 onend 回调串场到下一局
   function addTimer(game, fn, ms) {
     if (!timers[game]) timers[game] = [];
     var id = setTimeout(fn, ms);
@@ -38,6 +40,26 @@
     var list = timers[game] || [];
     list.forEach(function (id) { clearTimeout(id); });
     timers[game] = [];
+  }
+
+  /* 等这句语音播完（onend）再执行 fn：语音被静音/不支持时用 1200ms 兜底；
+   * 语音已开始但迟迟等不到 onend 时用 fallbackMs 兜底（长答案句靠它保底） */
+  function afterSpeech(parts, game, fallbackMs, delayMs, fn) {
+    var called = false;
+    var mySession = session;
+    function run() {
+      if (called) return;
+      called = true;
+      if (mySession !== session || active !== game) return;
+      fn();
+    }
+    var started = Sound.Speech.say(parts, {
+      onend: function () {
+        if (mySession !== session || active !== game) return;
+        addTimer(game, run, delayMs);
+      }
+    });
+    addTimer(game, run, started ? fallbackMs : 1200);
   }
 
   /* ------------------------------ 共用小工具 ------------------------------ */
@@ -276,9 +298,12 @@
             { key: 'w_' + wa.id + '_en', text: wa.en, lang: 'en' }
           ]);
           burstIn($('#mem-confetti'), b.btn, 8);
-          self.lock = false;
           if (self.found >= self.PAIRS) {
-            addTimer('memory', function () { self.finish(); }, 700);
+            // 最后一对：保持锁定，等「对啦！苹果 apple」读完再出完成面板（兜底 2.4s）
+            self.lock = true;
+            addTimer('memory', function () { self.finish(); }, 2400);
+          } else {
+            self.lock = false;
           }
         }, 380);
       } else {
@@ -387,6 +412,9 @@
       if (this.locked || !this.q) return;
       var q = this.q;
       var self = this;
+      // 先清掉本题还没触发的定时器（尤其 280ms 的自动读题，避免答对后又被题目盖掉）
+      clearTimers('shadow');
+      $$('#sh-opts .is-wrong').forEach(function (b) { b.classList.remove('is-wrong'); });
 
       if (word.id === q.target.id) {
         this.locked = true;
@@ -395,17 +423,17 @@
         $('#sh-opts').classList.add('has-result');
         Sound.sfx('correct');
         addTimer('shadow', function () { Sound.sfx('sparkle'); }, 140);
-        Sound.Speech.say([
-          { key: 'ok_shadow_' + word.id, text: '对啦！这是' + word.zh, lang: 'zh', gap: 200 },
-          { key: 'w_' + word.id + '_en', text: word.en, lang: 'en' }
-        ]);
         burstIn($('#sh-confetti'), btn, 10);
         updateDots($('#sh-dots'), this.index, true);
-        addTimer('shadow', function () {
+        // 等「对啦！这是… + 英文词」说完再进下一题（最长兜底 3.2s），不截断语音
+        afterSpeech([
+          { key: 'ok_shadow_' + word.id, text: '对啦！这是' + word.zh, lang: 'zh', gap: 200 },
+          { key: 'w_' + word.id + '_en', text: word.en, lang: 'en' }
+        ], 'shadow', 3200, 160, function () {
           self.index += 1;
           if (self.index >= self.rounds.length) self.finish();
           else self.render();
-        }, 1600);
+        });
       } else {
         this.firstTry = false;
         Sound.sfx('wrong');
@@ -493,6 +521,7 @@
         btn.appendChild(pc);
 
         btn.addEventListener('pointerdown', function (e) {
+          if (e.button > 0) return;   // 忽略鼠标右键 / 中键
           e.preventDefault();
           self.onKey(k.note, btn);
         });
@@ -546,6 +575,7 @@
     /* 依次弹出一串音并点亮琴键，播完进入「轮到你」 */
     playSeq: function () {
       clearTimers('simon');
+      Sound.Speech.cancel();   // 重播时掐掉上一句提示语，避免和旋律叠在一起
       this.clearVisual();
       this.phase = 'listen';
       this.inputIdx = 0;
@@ -615,11 +645,11 @@
         el.classList.remove('is-wrong');
         reflow(el);
         el.classList.add('is-wrong');
-        Sound.Speech.say([{ key: 's_mei_guanxi', text: '没关系，再听一遍', lang: 'zh' }]);
-        addTimer('simon', function () {
-          el.classList.remove('is-wrong');
+        // 等「没关系，再听一遍」说完再自动重播这一串，避免语音和旋律互相盖
+        addTimer('simon', function () { el.classList.remove('is-wrong'); }, 1650);
+        afterSpeech([{ key: 's_mei_guanxi', text: '没关系，再听一遍', lang: 'zh' }], 'simon', 3800, 180, function () {
           if (self.phase === 'wait') self.playSeq();
-        }, 1650);
+        });
       }
     },
 
@@ -767,6 +797,9 @@
       if (this.locked || !this.round) return;
       var r = this.round;
       var self = this;
+      // 先清掉本题未触发的定时器（含 240ms 自动读题），并收掉上一轮的错误红边
+      clearTimers('count');
+      $$('#ct-opts .is-wrong').forEach(function (b) { b.classList.remove('is-wrong'); });
 
       if (num === r.n) {
         this.locked = true;
@@ -784,21 +817,20 @@
 
         Sound.sfx('correct');
         addTimer('count', function () { Sound.sfx('sparkle'); }, 150);
-        Sound.Speech.say([
+        burstIn($('#ct-confetti'), btn, 12);
+        updateDots($('#ct-dots'), this.index, true);
+        // 等「对啦！五个苹果 five apples」整段读完再进下一题（兜底 4.2s）
+        afterSpeech([
           { key: 's_dui_la', text: '对啦！', lang: 'zh', gap: 180 },
           { key: 'n_zh_' + r.n, text: COUNT_ZH[r.n], lang: 'zh', gap: 140 },
           { key: 'w_' + r.word.id + '_zh', text: r.word.zh, lang: 'zh', gap: 280 },
           { key: 'n_en_' + r.n, text: COUNT_EN[r.n], lang: 'en', gap: 140 },
           { key: 'w_' + r.word.id + '_en_pl', text: pluralEn(r.word.en), lang: 'en' }
-        ]);
-        burstIn($('#ct-confetti'), btn, 12);
-        updateDots($('#ct-dots'), this.index, true);
-
-        addTimer('count', function () {
+        ], 'count', 4200, 160, function () {
           self.index += 1;
           if (self.index >= self.rounds.length) self.finish();
           else self.render();
-        }, 1900);
+        });
       } else {
         this.firstTry = false;
         Sound.sfx('wrong');
@@ -861,6 +893,7 @@
       clearTimers('timbre');
       this.locked = true;
       this.round = null;
+      Sound.stopChannel('timbre');
       var p = $('#tb-play');
       if (p) p.classList.remove('is-playing');
     },
@@ -892,6 +925,7 @@
 
     render: function () {
       clearTimers('timbre');
+      Sound.stopChannel('timbre');
       var r = this.rounds[this.index];
       this.round = r;
       this.locked = false;
@@ -909,11 +943,15 @@
       var r = this.round;
       if (!r || this.locked) return;
       Sound.unlock();
+      // 重播前先停掉上一遍旋律、清掉旧的定时器（含自动重播 / 播放态复位）
+      clearTimers('timbre');
+      Sound.stopChannel('timbre');
+      Sound.Speech.cancel();
       var beatSec = 0.36;
       var base = Sound.now() + 0.12;
       var t = base;
       r.motif.forEach(function (note) {
-        Sound.playTone(Sound.noteToFreq(note), { timbre: r.timbre, when: t, gain: 0.26 });
+        Sound.playTone(Sound.noteToFreq(note), { timbre: r.timbre, when: t, gain: 0.26, channel: 'timbre' });
         t += beatSec;
       });
       var durMs = (t - Sound.now()) * 1000 + 150;
@@ -927,6 +965,13 @@
       if (this.locked || !this.round) return;
       var r = this.round;
       var self = this;
+      // 先停掉还在响的旋律、清掉待触发的自动重播 / 播放态定时器，并清掉旧红边
+      clearTimers('timbre');
+      Sound.stopChannel('timbre');
+      this.attempt = (this.attempt || 0) + 1;
+      var attempt = this.attempt;
+      $('#tb-play').classList.remove('is-playing');
+      $$('#tb-opts .is-wrong').forEach(function (b) { b.classList.remove('is-wrong'); });
 
       if (timbre === r.timbre) {
         this.locked = true;
@@ -935,33 +980,35 @@
         $('#tb-opts').classList.add('has-result');
         Sound.sfx('correct');
         addTimer('timbre', function () { Sound.sfx('sparkle'); }, 150);
-        Sound.Speech.say([{ key: 'ok_timbre_' + r.timbre, text: '对啦！这是' + TIMBRE_META[r.timbre].name, lang: 'zh' }]);
         burstIn($('#tb-confetti'), btn, 10);
         updateDots($('#tb-dots'), this.index, true);
 
-        // 用正确音色弹一个上扬的点赞小乐句
-        var up = r.timbre === 'xylophone' ? ['C5', 'E5', 'G5'] : ['C5', 'E5', 'G5', 'C6'];
-        var t = Sound.now() + 0.2;
-        up.forEach(function (n) {
-          Sound.playTone(Sound.noteToFreq(n), { timbre: r.timbre, when: t, gain: 0.24 });
-          t += 0.11;
+        // 先念「对啦！这是…」，念完用正确音色弹上扬小乐句，再进下一题
+        afterSpeech([{ key: 'ok_timbre_' + r.timbre, text: '对啦！这是' + TIMBRE_META[r.timbre].name, lang: 'zh' }], 'timbre', 3400, 200, function () {
+          var up = r.timbre === 'xylophone' ? ['C5', 'E5', 'G5'] : ['C5', 'E5', 'G5', 'C6'];
+          var t = Sound.now() + 0.06;
+          up.forEach(function (n) {
+            Sound.playTone(Sound.noteToFreq(n), { timbre: r.timbre, when: t, gain: 0.24, channel: 'timbre' });
+            t += 0.11;
+          });
+          addTimer('timbre', function () {
+            self.index += 1;
+            if (self.index >= self.rounds.length) self.finish();
+            else self.render();
+          }, 760);
         });
-
-        addTimer('timbre', function () {
-          self.index += 1;
-          if (self.index >= self.rounds.length) self.finish();
-          else self.render();
-        }, 1900);
       } else {
         this.firstTry = false;
         Sound.sfx('wrong');
-        Sound.Speech.say([{ key: 's_zai_ting', text: '再听一听，这是哪种乐器呀？', lang: 'zh' }]);
         btn.classList.remove('is-wrong');
         reflow(btn);
         btn.classList.add('is-wrong');
         addTimer('timbre', function () { btn.classList.remove('is-wrong'); }, 520);
-        // 答错后自动重播一次，给孩子再听的机会
-        addTimer('timbre', function () { if (!self.locked) self.playRound(); }, 1500);
+        // 答错：先说完「再听一听…」，说完再自动重播一次（期间手动点重播会作废本次等待）
+        afterSpeech([{ key: 's_zai_ting', text: '再听一听，这是哪种乐器呀？', lang: 'zh' }], 'timbre', 4200, 180, function () {
+          if (self.locked || self.round !== r || self.attempt !== attempt) return;
+          self.playRound();
+        });
       }
     },
 
@@ -987,7 +1034,6 @@
    * 事件绑定与对外出口
    * ========================================================================== */
   var GAMES = { memory: Memory, shadow: Shadow, simon: Simon, count: Count, timbre: Timbre };
-  var active = null;
 
   function bind() {
     // 翻翻乐
@@ -1072,6 +1118,7 @@
   LB.Games = {
     enter: function (name) {
       active = name;
+      session += 1;
       var g = GAMES[name];
       if (g && g.enter) g.enter();
     },
@@ -1079,6 +1126,7 @@
       var g = GAMES[name];
       if (g && g.leave) g.leave();
       if (active === name) active = null;
+      session += 1;
     },
     /* 调试/自动化走查用的只读句柄（不参与界面） */
     _debug: GAMES

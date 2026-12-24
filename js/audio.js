@@ -59,6 +59,7 @@
   var master = null;
   var comp = null;
   var muted = false;
+  var channels = {};   // 命名声道：{ gain, sources[] }，用于整段停止（儿歌 / 乐器旋律）
 
   function ensure() {
     if (ctx) return ctx;
@@ -73,13 +74,51 @@
       comp.attack.value = 0.003;
       comp.release.value = 0.2;
       master = ctx.createGain();
-      master.gain.value = 0.9;
+      master.gain.value = muted ? 0 : 0.9;
       master.connect(comp);
       comp.connect(ctx.destination);
     } catch (e) {
       ctx = null;
     }
     return ctx;
+  }
+
+  /* 取一个命名声道（首次用到时创建） */
+  function channelOf(name) {
+    var c = ensure();
+    if (!c) return null;
+    if (!channels[name]) {
+      try {
+        var g = c.createGain();
+        g.gain.value = 1;
+        g.connect(master);
+        channels[name] = { gain: g, sources: [] };
+      } catch (e) { return null; }
+    }
+    return channels[name];
+  }
+
+  /* 立刻掐掉某声道上所有已排程 / 正在响的音符（用于停止儿歌、重播旋律） */
+  function stopChannel(name) {
+    var ch = channels[name];
+    if (!ch) return;
+    delete channels[name];
+    var c = ctx;
+    var t = c ? c.currentTime : 0;
+    try {
+      var g = ch.gain.gain;
+      g.cancelScheduledValues(t);
+      g.setValueAtTime(g.value, t);
+      g.linearRampToValueAtTime(0.0001, t + 0.03);
+    } catch (e) {}
+    ch.sources.slice().forEach(function (osc) {
+      try { osc.onended = null; } catch (e) {}
+      try { osc.stop(t + 0.04); } catch (e) {}
+    });
+    ch.sources = [];
+    setTimeout(function () {
+      try { ch.gain.disconnect(); } catch (e) {}
+    }, 90);
   }
 
   /* 必须在用户手势里调用一次（iOS / Android 自动播放策略） */
@@ -122,7 +161,9 @@
         bus.connect(f);
         tail = f;
       }
-      tail.connect(master);
+      var ch = opts.channel ? channelOf(opts.channel) : null;
+      if (ch) tail.connect(ch.gain);
+      else tail.connect(master);
 
       for (var i = 0; i < timbre.partials.length; i++) {
         var p = timbre.partials[i];
@@ -136,6 +177,15 @@
         g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
         osc.connect(g);
         g.connect(bus);
+        if (ch) {
+          ch.sources.push(osc);
+          (function (node, chRef) {
+            node.onended = function () {
+              var k = chRef.sources.indexOf(node);
+              if (k >= 0) chRef.sources.splice(k, 1);
+            };
+          })(osc, ch);
+        }
         osc.start(t0);
         osc.stop(t0 + dur + 0.05);
       }
@@ -354,16 +404,18 @@
       try { synth.cancel(); } catch (e) {}
     },
 
-    /* 优先播录音：parts = [{ key, text, lang, gap? }]；缺录音自动回退 TTS */
+    /* 优先播录音：parts = [{ key, text, lang, gap? }]；缺录音自动回退 TTS
+     * 返回 true = 已开始朗读（会用 opts.onend 通知结束）；false = 静音/无内容，未朗读 */
     say: function (parts, opts) {
-      if (muted) return;
+      if (muted) return false;
       Speech.cancel();
       var list = [];
       for (var i = 0; i < parts.length; i++) {
         if (parts[i] && parts[i].text) list.push(parts[i]);
       }
-      if (!list.length) return;
+      if (!list.length) return false;
       startClips(list, opts);
+      return true;
     },
 
     /* 计分游戏通关句（0 题单独安慰句，其余 1–6 题） */
@@ -387,6 +439,9 @@
   function setMuted(v) {
     muted = !!v;
     stopClips();
+    if (master) {
+      try { master.gain.value = muted ? 0 : 0.9; } catch (e) {}
+    }
     if (muted && synth) {
       Speech.cancel();
       try { synth.pause(); synth.resume(); } catch (e) {}
@@ -399,6 +454,7 @@
     unlock: unlock,
     now: now,
     playTone: playTone,
+    stopChannel: stopChannel,
     sfx: sfx,
     setMuted: setMuted,
     isMuted: function () { return muted; },
